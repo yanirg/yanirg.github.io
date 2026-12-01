@@ -114,14 +114,14 @@ document.getElementById('qt').textContent=it[0];
 var ops=it[1].map(function(x,i){return[x,i==0]});
 ops.sort(function(){return Math.random()-0.5});
 var box=document.getElementById('ops');box.innerHTML='';
-ops.forEach(function(o){
-var b=document.createElement('button');b.className='o';b.textContent=o[0];b.dir='auto';
+var okb;ops.forEach(function(o){
+var b=document.createElement('button');b.className='o';b.textContent=o[0];b.dir='auto';if(o[1])okb=b;
 b.onclick=function(){
 if(done)return;done=true;
 var good=o[1];
 res[cur]=good;
-if(good){sc++;b.className='o ok';p.setAttribute('class','grow');document.getElementById('msg').textContent='נכון! השתיל גדל 🌱'}
-else{b.className='o no';p.setAttribute('class','wilt');document.getElementById('msg').textContent='לא נכון, השתיל קמל והתייבש 🥀'}
+if(good){sc++;b.className='o ok';p.setAttribute('class','grow');document.getElementById('msg').textContent=''}
+else{b.className='o no';okb.className='o ok';p.setAttribute('class','wilt');document.getElementById('msg').textContent='התשובה הנכונה: '+it[1][0]}
 document.getElementById('sc').textContent=sc;
 var nb=document.getElementById('next');nb.style.display='inline-block';nb.textContent=cur==19?'לסיכום':'לשאלה הבאה';
 drawGarden();
