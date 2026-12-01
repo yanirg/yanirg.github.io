@@ -54,6 +54,17 @@ svg.wilt .trunk{fill:#6b5a40}
 @keyframes glw{to{opacity:.45}}
 .sm{opacity:0;animation:smk 2.5s ease-out infinite}
 @keyframes smk{0%{opacity:0;transform:translateY(0)}30%{opacity:.6}100%{opacity:0;transform:translateY(-70px)}}
+.rescue .fl{animation:ign .4s forwards,flick .3s ease-in-out infinite alternate,out .5s forwards}
+.rescue .fl.keep{animation:ign .4s forwards,flick .3s ease-in-out infinite alternate}
+@keyframes out{to{opacity:0}}
+.rescue .glow{animation:glw 3s 1.4s forwards,glo 2s 5.5s forwards}
+@keyframes glo{to{opacity:.1}}
+.pl{animation:fly 4s 3s linear both}
+@keyframes fly{from{transform:translateX(700px)}to{transform:translateX(-170px)}}
+.wt{opacity:0;animation:wv 2.45s 3.7s linear}
+@keyframes wv{0%{opacity:1}100%{opacity:1}}
+.wtr{animation:wfl .4s linear infinite}
+@keyframes wfl{to{stroke-dashoffset:-16}}
 </style>
 </head>
 <body>
@@ -151,11 +162,12 @@ document.getElementById('next').onclick=function(){
 if(cur==Q.length-1){finish();return}
 cur++;show();
 };
+var PLANE_SVG='<g transform="translate(0,50)"><g class="pl"><g class="wt"><path class="wtr" d="M-12 14 V175 M0 14 V175 M12 14 V175" stroke="#4fc3f7" stroke-width="7" stroke-dasharray="7 9" fill="none"/></g><path d="M34 -2 L52 -22 L60 -22 L52 3Z" fill="#e53935"/><ellipse cx="0" cy="0" rx="46" ry="11" fill="#f5f5f5" stroke="#999" stroke-width="1.5"/><path d="M-6 2 L14 2 L32 22 L12 22Z" fill="#e53935"/><ellipse cx="-27" cy="-4" rx="10" ry="5" fill="#4aa3d8"/><rect x="-2" y="-2" width="30" height="4" fill="#e53935"/></g></g>';
 function groveScene(){
-var pct=sc/Q.length*100;var mode=pct>=80?'wind':(pct<60?'fire':'calm');
+var pct=sc/Q.length*100;var mode=pct>=80?'wind':(pct<60?'fire':'rescue');
 var items=[[60,'t',1],[140,'f',1],[215,'t',.8],[290,'f',1.1],[370,'t',1.1],[450,'f',.9],[525,'t',.9]];
 var fc=['#ff6fa5','#ffd23f','#b266ff'];
-var s='<svg class="gv '+mode+'" viewBox="0 0 600 260"><rect width="600" height="260" fill="#9fd8f5"/><rect class="glow" width="600" height="260" fill="#ff5a00" opacity="0"/><rect y="215" width="600" height="45" fill="#6bb04a"/>';
+var s='<svg class="gv '+(mode=='rescue'?'fire rescue':mode)+'" viewBox="0 0 600 260"><rect width="600" height="260" fill="#9fd8f5"/><rect class="glow" width="600" height="260" fill="#ff5a00" opacity="0"/><rect y="215" width="600" height="45" fill="#6bb04a"/>';
 if(mode=='wind'){for(var w=0;w<5;w++){s+='<path class="wl" d="M0 '+(40+w*35)+' q30 -12 60 0 t60 0" style="animation-delay:'+(w*0.6)+'s"/>'}}
 items.forEach(function(it,i){
 var x=it[0],sz=it[2],inner='',fl=[];
@@ -168,14 +180,14 @@ inner='<g style="--p:'+fc[i%3]+';--c:#ffd23f"><rect class="stem" x="-3" y="-62" 
 fl=[[0,-15,.7],[0,-72,.7]];
 }
 s+='<g transform="translate('+x+',228) scale('+sz+')"><g class="sw" style="animation-delay:-'+(i*0.45).toFixed(2)+'s">'+inner+'</g>';
-if(mode=='fire'){
-fl.forEach(function(f,j){var d=(1.4+i*0.18+j*0.08).toFixed(2);s+='<g transform="translate('+f[0]+','+f[1]+') scale('+f[2]+')"><g class="fl" style="animation-delay:'+d+'s"><path d="M0 0 C-14 -8 -12 -26 0 -46 C12 -26 14 -8 0 0Z" fill="#ff5a00"/><path d="M0 0 C-7 -4 -6 -14 0 -24 C6 -14 7 -4 0 0Z" fill="#ffd23f"/></g></g>'});
+if(mode!='wind'){
+fl.forEach(function(f,j){var d=(1.4+i*0.18+j*0.08).toFixed(2);var keep=(mode=='rescue'&&(i==1||i==5));var kp=keep?' keep':'';var st='animation-delay:'+d+'s';if(mode=='rescue'&&!keep){st='animation-delay:'+d+'s,'+d+'s,'+(3.3+(680-x)/210).toFixed(2)+'s'}s+='<g transform="translate('+f[0]+','+f[1]+') scale('+f[2]+')"><g class="fl'+kp+'" style="'+st+'"><path d="M0 0 C-14 -8 -12 -26 0 -46 C12 -26 14 -8 0 0Z" fill="#ff5a00"/><path d="M0 0 C-7 -4 -6 -14 0 -24 C6 -14 7 -4 0 0Z" fill="#ffd23f"/></g></g>'});
 s+='<circle class="sm" cx="0" cy="-110" r="10" fill="#555" style="animation-delay:'+(2.2+i*0.3).toFixed(2)+'s"/>';
 }
 s+='</g>';
 });
-s+='</svg>';
-var msg=mode=='wind'?'כל הכבוד! החורשה שלכם פורחת ברוח 🍃':(mode=='fire'?'אוי לא... החורשה עלתה באש 🔥 נסו שוב!':'עבודה טובה, החורשה עומדת במקומה 🌳');
+if(mode=='rescue'){s+=PLANE_SVG}s+='</svg>';
+var msg=mode=='wind'?'כל הכבוד! החורשה שלכם פורחת ברוח 🍃':(mode=='fire'?'אוי לא... החורשה עלתה באש 🔥 נסו שוב!':'החורשה עלתה באש! למזלכם מטוס כיבוי הגיע וכיבה את רוב האש ✈️💧');
 return s+'<p>'+msg+'</p>';
 }
 function finish(){
