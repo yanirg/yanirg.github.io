@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>משחק נטיעות</title>
+<style>
+body{font-family:Arial,sans-serif;margin:0;padding:16px;color:#1f2d1f;background:linear-gradient(#d9f0ff 0%,#eef9e6 60%,#cfe8b5 100%);min-height:100vh;text-align:center}
+h1{margin:6px 0}
+#top{display:flex;justify-content:center;gap:20px;font-size:18px;margin:6px 0}
+#garden{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;max-width:560px;margin:8px auto;font-size:22px}
+.slot{width:36px;height:36px;line-height:36px;border-radius:8px;background:#ffffff99;border:1px solid #9bb98a}
+.cur{border:2px solid #2e7d32;background:#fff}
+#stage{display:flex;flex-wrap:wrap;gap:16px;max-width:780px;margin:12px auto;align-items:center;justify-content:center}
+#plant{width:220px;height:260px}
+#box{flex:1;min-width:280px;max-width:480px;text-align:right}
+#qt{font-size:21px;font-weight:bold;margin-bottom:10px}
+.o{display:block;width:100%;margin:8px 0;padding:12px;font-size:18px;border:2px solid #7a9a6a;border-radius:10px;background:#fff;cursor:pointer;text-align:right}
+.o:hover{background:#f1fbe9}
+.ok{background:#b7f0b1!important;border-color:#2e7d32}
+.no{background:#f5b5b5!important;border-color:#c62828}
+#msg{min-height:26px;font-size:18px;margin:6px 0}
+#next{padding:10px 24px;font-size:18px;border:0;border-radius:10px;background:#2e7d32;color:#fff;cursor:pointer;display:none}
+#fin{display:none;max-width:560px;margin:12px auto;font-size:22px}
+.p{transform-origin:100px 220px;transition:transform 1.4s ease}
+.crown{transform-origin:100px 130px;transition:transform 1.4s ease}
+.leaf,.petal,.stem,.trunk,.core{transition:fill 1.2s}
+.leaf{fill:#3da23d}
+.stem{fill:#3a8a3a}
+.trunk{fill:#7a4a24}
+.petal{fill:var(--p)}
+.core{fill:var(--c)}
+svg.seed .p{transform:scale(.3)}
+svg.grow .p{transform:scale(1)}
+svg.wilt .p{transform:scale(.85)}
+svg.wilt .crown{transform:translate(0,45px) rotate(-28deg)}
+svg.wilt .leaf,svg.wilt .petal{fill:#a3894a}
+svg.wilt .core{fill:#6b5a30}
+svg.wilt .stem{fill:#8a7550}
+svg.wilt .trunk{fill:#6b5a40}
+</style>
+</head>
+<body>
+<h1>משחק נטיעות</h1>
+<div id="top"><span>שאלה <b id="n">1</b> מתוך 20</span><span>צמחים שגדלו: <b id="sc">0</b></span></div>
+<div id="garden"></div>
+<div id="stage">
+<svg id="plant" viewBox="0 0 200 260" class="seed"></svg>
+<div id="box">
+<div id="qt"></div>
+<div id="ops"></div>
+<div id="msg"></div>
+<button id="next">לשאלה הבאה</button>
+</div>
+</div>
+<div id="fin"></div>
+<script>
+var Q=[
+['איזה סוג נתון הוא צבע עיניים?',['איכותני','כמותי רציף','כמותי בדיד']],
+['מספר התלמידים בכיתה הוא נתון:',['כמותי בדיד','איכותני','כמותי רציף']],
+['משקל בקילוגרמים הוא נתון:',['כמותי רציף','איכותני','כמותי בדיד']],
+['מה הממוצע של 4, 6, 8?',['6','5','7','8']],
+['מה החציון של 2, 7, 9?',['7','2','9','6']],
+['מה השכיח בנתונים 3, 5, 5, 8?',['5','3','8','4']],
+['מה הטווח של הנתונים 4, 9, 12?',['8','12','5','4']],
+['איזה גרף מתאים להצגת שינוי לאורך זמן?',['גרף קווים','גרף עוגה','טבלה בלבד']],
+['איזה גרף מציג חלקים מתוך שלם?',['גרף עוגה','גרף קווים','גרף פיזור']],
+['היסטוגרמה מציגה נתונים:',['כמותיים בטווחים','איכותניים בלבד','רק שמות']],
+['מה מייצג הציר האנכי בהיסטוגרמה?',['שכיחות','שם התלמיד','צבע']],
+['בגרף קווים של טמפרטורה לפי חודש, מה מופיע בציר האופקי?',['חודשים','טמפרטורות','כותרת']],
+['איזו נוסחה באקסל מחשבת סכום של התאים A1 עד A5?',['=SUM(A1:A5)','=ADD(A1,A5)','=TOTAL(A1:A5)']],
+['איזו נוסחה באקסל מחשבת ממוצע של A1 עד A5?',['=AVERAGE(A1:A5)','=MEAN(A1,A5)','=MID(A1:A5)']],
+['באקסל, נוסחה מתחילה בסימן:',['=','#','$']],
+['בטבלת נתונים, שורה אחת שלמה נקראת:',['רשומה','שדה','כותרת']],
+['בטבלת נתונים, עמודה אחת נקראת:',['שדה','רשומה','תא בודד']],
+['מטרת מיון נתונים היא:',['לסדר אותם לפי ערך','למחוק אותם','לשנות את הערכים']],
+['אם f(x)=2x+1, כמה f(3)?',['7','6','5','8']],
+['דגימה מייצגת היא:',['קבוצה קטנה שמשקפת את כל האוכלוסייה','כל האוכלוסייה','קבוצה שנבחרה לפי נוחות בלבד']]
+];
+var COL=[['#ff6fa5','#ffd23f'],['#ff4d4d','#ffd23f'],['#ffd23f','#7a4a24'],['#b266ff','#ffd23f']];
+var EM=['🌳','🌸','🌷','🌻'];
+var cur=0,sc=0,res=[],done=false;
+function plantSvg(t,i){
+var s='';
+var c=COL[(i>>2)%4];
+if(t==0){
+s='<g class="p"><rect class="trunk" x="92" y="130" width="16" height="90" rx="4"/><g class="crown"><circle class="leaf" cx="100" cy="105" r="48"/><circle class="leaf" cx="68" cy="128" r="32"/><circle class="leaf" cx="132" cy="128" r="32"/></g></g>';
+}else if(t==1){
+var pet='';for(var k=0;k<8;k++){var a=k*Math.PI/4;pet+='<circle class="petal" cx="'+(100+Math.cos(a)*26).toFixed(1)+'" cy="'+(105+Math.sin(a)*26).toFixed(1)+'" r="17"/>'}
+s='<g class="p" style="--p:'+c[0]+';--c:'+c[1]+'"><rect class="stem" x="97" y="110" width="6" height="110"/><ellipse class="leaf" cx="75" cy="175" rx="22" ry="9" transform="rotate(-25 75 175)"/><ellipse class="leaf" cx="125" cy="190" rx="22" ry="9" transform="rotate(25 125 190)"/><g class="crown">'+pet+'<circle class="core" cx="100" cy="105" r="14"/></g></g>';
+}else if(t==2){
+s='<g class="p" style="--p:'+c[0]+'"><rect class="stem" x="97" y="120" width="6" height="100"/><ellipse class="leaf" cx="76" cy="185" rx="26" ry="9" transform="rotate(-35 76 185)"/><g class="crown"><path class="petal" d="M68 65 Q68 130 100 130 Q132 130 132 65 L116 88 L100 60 L84 88 Z"/></g></g>';
+}else{
+var pe='';for(var k=0;k<12;k++){pe+='<ellipse class="petal" cx="100" cy="68" rx="9" ry="20" transform="rotate('+(k*30)+' 100 105)"/>'}
+s='<g class="p" style="--p:#ffcc00;--c:#6b3f1d"><rect class="stem" x="97" y="115" width="6" height="105"/><ellipse class="leaf" cx="72" cy="180" rx="24" ry="10" transform="rotate(-30 72 180)"/><ellipse class="leaf" cx="128" cy="195" rx="24" ry="10" transform="rotate(30 128 195)"/><g class="crown">'+pe+'<circle class="core" cx="100" cy="105" r="20"/></g></g>';
+}
+return s+'<ellipse cx="100" cy="228" rx="62" ry="12" fill="#8b5a2b"/><ellipse cx="100" cy="224" rx="52" ry="8" fill="#a06a35"/>';
+}
+function drawGarden(){
+var g=document.getElementById('garden');g.innerHTML='';
+for(var k=0;k<20;k++){var d=document.createElement('div');d.className='slot'+(k==cur&&res.length<20?' cur':'');d.textContent=res[k]===undefined?'':(res[k]?EM[k%4]:'🥀');g.appendChild(d)}
+}
+function show(){
+done=false;
+var p=document.getElementById('plant');
+p.innerHTML=plantSvg(cur%4,cur);
+p.setAttribute('class','seed');
+document.getElementById('n').textContent=cur+1;
+document.getElementById('sc').textContent=sc;
+document.getElementById('msg').textContent='';
+document.getElementById('next').style.display='none';
+var it=Q[cur];
+document.getElementById('qt').textContent=it[0];
+var ops=it[1].map(function(x,i){return[x,i==0]});
+ops.sort(function(){return Math.random()-0.5});
+var box=document.getElementById('ops');box.innerHTML='';
+ops.forEach(function(o){
+var b=document.createElement('button');b.className='o';b.textContent=o[0];b.dir='auto';
+b.onclick=function(){
+if(done)return;done=true;
+var good=o[1];
+res[cur]=good;
+if(good){sc++;b.className='o ok';p.setAttribute('class','grow');document.getElementById('msg').textContent='נכון! השתיל גדל 🌱'}
+else{b.className='o no';p.setAttribute('class','wilt');document.getElementById('msg').textContent='לא נכון, השתיל קמל והתייבש 🥀'}
+document.getElementById('sc').textContent=sc;
+var nb=document.getElementById('next');nb.style.display='inline-block';nb.textContent=cur==19?'לסיכום':'לשאלה הבאה';
+drawGarden();
+};
+box.appendChild(b);
+});
+drawGarden();
+}
+document.getElementById('next').onclick=function(){
+if(cur==19){finish();return}
+cur++;show();
+};
+function finish(){
+document.getElementById('stage').style.display='none';
+document.getElementById('top').style.display='none';
+var f=document.getElementById('fin');f.style.display='block';
+f.innerHTML='<p>סיימתם! הגינה שלכם: '+sc+' צמחים גדלו מתוך 20</p><button id="again" class="o" style="text-align:center">משחק חדש</button>';
+document.getElementById('again').onclick=function(){cur=0;sc=0;res=[];f.style.display='none';document.getElementById('stage').style.display='flex';document.getElementById('top').style.display='flex';show()};
+drawGarden();
+}
+show();
+</script>
+</body>
+</html>
