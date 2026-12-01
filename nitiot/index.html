@@ -42,7 +42,7 @@ svg.wilt .trunk{fill:#6b5a40}
 </head>
 <body>
 <h1>משחק נטיעות</h1>
-<div id="top"><span>שאלה <b id="n">1</b> מתוך 20</span><span>צמחים שגדלו: <b id="sc">0</b></span></div>
+<div id="top"><span>שאלה <b id="n">1</b> מתוך 10</span><span>צמחים שגדלו: <b id="sc">0</b></span></div>
 <div id="garden"></div>
 <div id="stage">
 <svg id="plant" viewBox="0 0 200 260" class="seed"></svg>
@@ -77,6 +77,7 @@ var Q=[
 ['אם f(x)=2x+1, כמה f(3)?',['7','6','5','8']],
 ['דגימה מייצגת היא:',['קבוצה קטנה שמשקפת את כל האוכלוסייה','כל האוכלוסייה','קבוצה שנבחרה לפי נוחות בלבד']]
 ];
+Q=[0,3,4,7,9,12,13,15,18,19].map(function(i){return Q[i]});
 var COL=[['#ff6fa5','#ffd23f'],['#ff4d4d','#ffd23f'],['#ffd23f','#7a4a24'],['#b266ff','#ffd23f']];
 var EM=['🌳','🌸','🌷','🌻'];
 var cur=0,sc=0,res=[],done=false;
@@ -98,7 +99,7 @@ return s+'<ellipse cx="100" cy="228" rx="62" ry="12" fill="#8b5a2b"/><ellipse cx
 }
 function drawGarden(){
 var g=document.getElementById('garden');g.innerHTML='';
-for(var k=0;k<20;k++){var d=document.createElement('div');d.className='slot'+(k==cur&&res.length<20?' cur':'');d.textContent=res[k]===undefined?'':(res[k]?EM[k%4]:'🥀');g.appendChild(d)}
+for(var k=0;k<Q.length;k++){var d=document.createElement('div');d.className='slot'+(k==cur&&res.length<Q.length?' cur':'');d.textContent=res[k]===undefined?'':(res[k]?EM[k%4]:'🥀');g.appendChild(d)}
 }
 function show(){
 done=false;
@@ -123,7 +124,7 @@ res[cur]=good;
 if(good){sc++;b.className='o ok';p.setAttribute('class','grow');document.getElementById('msg').textContent=''}
 else{b.className='o no';okb.className='o ok';p.setAttribute('class','wilt');document.getElementById('msg').textContent='התשובה הנכונה: '+it[1][0]}
 document.getElementById('sc').textContent=sc;
-var nb=document.getElementById('next');nb.style.display='inline-block';nb.textContent=cur==19?'לסיכום':'לשאלה הבאה';
+var nb=document.getElementById('next');nb.style.display='inline-block';nb.textContent=cur==Q.length-1?'לסיכום':'לשאלה הבאה';
 drawGarden();
 };
 box.appendChild(b);
@@ -131,14 +132,14 @@ box.appendChild(b);
 drawGarden();
 }
 document.getElementById('next').onclick=function(){
-if(cur==19){finish();return}
+if(cur==Q.length-1){finish();return}
 cur++;show();
 };
 function finish(){
 document.getElementById('stage').style.display='none';
 document.getElementById('top').style.display='none';
 var f=document.getElementById('fin');f.style.display='block';
-f.innerHTML='<p>סיימתם! הגינה שלכם: '+sc+' צמחים גדלו מתוך 20</p><button id="again" class="o" style="text-align:center">משחק חדש</button>';
+f.innerHTML='<p>סיימתם! הגינה שלכם: '+sc+' צמחים גדלו מתוך 10</p><button id="again" class="o" style="text-align:center">משחק חדש</button>';
 document.getElementById('again').onclick=function(){cur=0;sc=0;res=[];f.style.display='none';document.getElementById('stage').style.display='flex';document.getElementById('top').style.display='flex';show()};
 drawGarden();
 }
