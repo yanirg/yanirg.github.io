@@ -21,7 +21,7 @@ h1{margin:6px 0}
 .no{background:#f5b5b5!important;border-color:#c62828}
 #msg{min-height:26px;font-size:18px;margin:6px 0}
 #next{padding:10px 24px;font-size:18px;border:0;border-radius:10px;background:#2e7d32;color:#fff;cursor:pointer;display:none}
-#fin{display:none;max-width:560px;margin:12px auto;font-size:22px}
+#fin{display:none;max-width:640px;margin:12px auto;font-size:22px}
 .p{transform-origin:100px 220px;transition:transform 1.4s ease}
 .crown{transform-origin:100px 130px;transition:transform 1.4s ease}
 .leaf,.petal,.stem,.trunk,.core{transition:fill 1.2s}
@@ -38,6 +38,22 @@ svg.wilt .leaf,svg.wilt .petal{fill:#a3894a}
 svg.wilt .core{fill:#6b5a30}
 svg.wilt .stem{fill:#8a7550}
 svg.wilt .trunk{fill:#6b5a40}
+.gv{width:100%;max-width:600px;border-radius:14px;display:block;margin:0 auto}
+.sw{transform-box:fill-box;transform-origin:50% 100%}
+.wind .sw{animation:sway 2.4s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(6deg)}}
+.wl{stroke:#fff;stroke-width:3;fill:none;opacity:0;animation:wnd 3s linear infinite}
+@keyframes wnd{0%{transform:translateX(-150px);opacity:0}20%{opacity:.8}100%{transform:translateX(750px);opacity:0}}
+.fire .fl{opacity:0;transform-box:fill-box;transform-origin:50% 100%;animation:ign .4s forwards,flick .3s ease-in-out infinite alternate}
+@keyframes ign{to{opacity:1}}
+@keyframes flick{from{transform:scale(.85,.9)}to{transform:scale(1.1,1.2)}}
+.fire .leaf,.fire .petal{animation:chr 2.5s 2.2s forwards}
+.fire .trunk,.fire .stem{animation:chr 2.5s 2.4s forwards}
+@keyframes chr{to{fill:#262626}}
+.fire .glow{animation:glw 3s 1.4s forwards}
+@keyframes glw{to{opacity:.45}}
+.sm{opacity:0;animation:smk 2.5s ease-out infinite}
+@keyframes smk{0%{opacity:0;transform:translateY(0)}30%{opacity:.6}100%{opacity:0;transform:translateY(-70px)}}
 </style>
 </head>
 <body>
@@ -135,11 +151,38 @@ document.getElementById('next').onclick=function(){
 if(cur==Q.length-1){finish();return}
 cur++;show();
 };
+function groveScene(){
+var pct=sc/Q.length*100;var mode=pct>=80?'wind':(pct<60?'fire':'calm');
+var items=[[60,'t',1],[140,'f',1],[215,'t',.8],[290,'f',1.1],[370,'t',1.1],[450,'f',.9],[525,'t',.9]];
+var fc=['#ff6fa5','#ffd23f','#b266ff'];
+var s='<svg class="gv '+mode+'" viewBox="0 0 600 260"><rect width="600" height="260" fill="#9fd8f5"/><rect class="glow" width="600" height="260" fill="#ff5a00" opacity="0"/><rect y="215" width="600" height="45" fill="#6bb04a"/>';
+if(mode=='wind'){for(var w=0;w<5;w++){s+='<path class="wl" d="M0 '+(40+w*35)+' q30 -12 60 0 t60 0" style="animation-delay:'+(w*0.6)+'s"/>'}}
+items.forEach(function(it,i){
+var x=it[0],sz=it[2],inner='',fl=[];
+if(it[1]=='t'){
+inner='<rect class="trunk" x="-7" y="-70" width="14" height="70" rx="3"/><circle class="leaf" cx="0" cy="-88" r="38"/><circle class="leaf" cx="-26" cy="-62" r="25"/><circle class="leaf" cx="26" cy="-62" r="25"/>';
+fl=[[0,-15,1],[-26,-60,.9],[26,-60,.9],[0,-100,1.1]];
+}else{
+var pe='';for(var k=0;k<6;k++){var a=k*Math.PI/3;pe+='<circle class="petal" cx="'+(Math.cos(a)*13).toFixed(1)+'" cy="'+(-72+Math.sin(a)*13).toFixed(1)+'" r="9"/>'}
+inner='<g style="--p:'+fc[i%3]+';--c:#ffd23f"><rect class="stem" x="-3" y="-62" width="6" height="62"/><ellipse class="leaf" cx="-12" cy="-25" rx="12" ry="5" transform="rotate(-25 -12 -25)"/>'+pe+'<circle class="core" cx="0" cy="-72" r="8"/></g>';
+fl=[[0,-15,.7],[0,-72,.7]];
+}
+s+='<g transform="translate('+x+',228) scale('+sz+')"><g class="sw" style="animation-delay:-'+(i*0.45).toFixed(2)+'s">'+inner+'</g>';
+if(mode=='fire'){
+fl.forEach(function(f,j){var d=(1.4+i*0.18+j*0.08).toFixed(2);s+='<g transform="translate('+f[0]+','+f[1]+') scale('+f[2]+')"><g class="fl" style="animation-delay:'+d+'s"><path d="M0 0 C-14 -8 -12 -26 0 -46 C12 -26 14 -8 0 0Z" fill="#ff5a00"/><path d="M0 0 C-7 -4 -6 -14 0 -24 C6 -14 7 -4 0 0Z" fill="#ffd23f"/></g></g>'});
+s+='<circle class="sm" cx="0" cy="-110" r="10" fill="#555" style="animation-delay:'+(2.2+i*0.3).toFixed(2)+'s"/>';
+}
+s+='</g>';
+});
+s+='</svg>';
+var msg=mode=='wind'?'כל הכבוד! החורשה שלכם פורחת ברוח 🍃':(mode=='fire'?'אוי לא... החורשה עלתה באש 🔥 נסו שוב!':'עבודה טובה, החורשה עומדת במקומה 🌳');
+return s+'<p>'+msg+'</p>';
+}
 function finish(){
 document.getElementById('stage').style.display='none';
 document.getElementById('top').style.display='none';
 var f=document.getElementById('fin');f.style.display='block';
-f.innerHTML='<p>סיימתם! הגינה שלכם: '+sc+' צמחים גדלו מתוך 10</p><button id="again" class="o" style="text-align:center">משחק חדש</button>';
+f.innerHTML=groveScene()+'<p>סיימתם! הגינה שלכם: '+sc+' צמחים גדלו מתוך 10</p><button id="again" class="o" style="text-align:center">משחק חדש</button>';
 document.getElementById('again').onclick=function(){cur=0;sc=0;res=[];f.style.display='none';document.getElementById('stage').style.display='flex';document.getElementById('top').style.display='flex';show()};
 drawGarden();
 }
