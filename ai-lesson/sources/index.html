@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>האם אפשר לסמוך על המקור?</title>
+<meta name="claude:search" content="דף משימה בעברית לתלמידי כיתה י: חמש שאלות לחיפוש ברשת, ואחר כך חמישה מקורות להוספה ל-NotebookLM והשוואה בין התשובות.">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* דף משימה לקריאה: הסבר קצר, חמישה מקורות וכתבה */
+:root{--bg:#f3f6f5;--card:#fff;--ink:#14272b;--muted:#566a6e;--line:#d3dedd;--accent:#0b6e75;--on-accent:#fff;--prompt:#2f6fb0;--read:#6b8f3a;--verify:#b9770e;--fix:#b4432f;--manual:#5b6b73;--good:#2f7d4a;--bad:#b4432f;
+--display:"Rubik","Assistant",system-ui,sans-serif;--body:"Assistant",system-ui,Arial,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1b1e;--card:#172629;--ink:#e6efee;--muted:#9db3b5;--line:#2b4145;--accent:#4cc3c9;--on-accent:#062022;--prompt:#6aa8e6;--read:#9cc565;--verify:#e5a83c;--fix:#ee8069;--manual:#93a6af;--good:#6cc98a;--bad:#ee8069;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1b1e;--card:#172629;--ink:#e6efee;--muted:#9db3b5;--line:#2b4145;--accent:#4cc3c9;--on-accent:#062022;--prompt:#6aa8e6;--read:#9cc565;--verify:#e5a83c;--fix:#ee8069;--manual:#93a6af;--good:#6cc98a;--bad:#ee8069;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 var(--body)}
+main,header,nav{max-width:920px;margin:0 auto;padding-inline:16px}
+h1{font:700 2.1rem/1.15 var(--display);margin:24px 0 4px}
+h2{font:700 1.35rem/1.25 var(--display);margin:0 0 6px;text-wrap:balance}
+h3{font:500 1.05rem var(--display);margin:18px 0 8px}
+p{margin:0 0 12px;max-width:65ch}
+a{color:var(--accent)}
+.muted{color:var(--muted)}
+.small{font-size:.85rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-block:14px}
+button{font:600 1rem var(--body);color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:9px 16px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--card)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+input{font:600 1.05rem var(--body);color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:7px 10px;width:100%}
+input[type=range]{padding:0;accent-color:var(--accent);direction:ltr}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.track.plain::after{display:none}
+main{padding-bottom:40px}
+ol.how{margin:0;padding-inline-start:1.4em}
+ol.how li{margin-bottom:6px}
+.src{display:grid;grid-template-columns:2.4rem minmax(0,1fr);gap:4px 14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.src:first-of-type{border-top:0}
+.src .n{display:grid;place-items:center;width:2.4rem;height:2.4rem;border-radius:50%;background:var(--accent);color:var(--on-accent);font:700 1.15rem var(--display)}
+.src h3{margin:0;font:700 1.15rem/1.35 var(--display)}
+.src p{margin:0}
+summary{font:700 1.35rem/1.25 var(--display);cursor:pointer}
+summary:hover{color:var(--accent)}
+details[open] summary{margin-bottom:12px}
+</style>
+</head>
+<body>
+<header>
+<p class="small" style="margin:14px 0 0"><a href="/ai-lesson/">חזרה לדף השיעור</a></p>
+<h1>האם אפשר לסמוך על המקור?</h1>
+</header>
+<main>
+<div class="card">
+<h2>שלב 1: מחפשים ברשת</h2>
+<p>חפשו ברשת תשובה לכל אחת מחמש השאלות. כתבו לכם את התשובה.</p>
+<div class="src"><span class="n">1</span><h3>מה ארוך יותר בנוגה, יום או שנה?</h3></div>
+<div class="src"><span class="n">2</span><h3>האם נמצאה הוכחה לחיים מחוץ לכדור הארץ?</h3></div>
+<div class="src"><span class="n">3</span><h3>כמה לבבות יש לתמנון, ומה צבע הדם שלו?</h3></div>
+<div class="src"><span class="n">4</span><h3>האם יש תמנון שחי על עצים?</h3></div>
+<div class="src"><span class="n">5</span><h3>האם הגובה של מגדל אייפל משתנה בין קיץ לחורף?</h3></div>
+</div>
+<details class="card">
+<summary>שלב 2: שואלים את NotebookLM</summary>
+<p>מקור הוא המקום שממנו לוקחים מידע, למשל אתר או כתבה. לפניכם חמישה מקורות, אחד לכל שאלה.</p>
+<ol class="how">
+<li>פתחו מחברת חדשה ב-<a href="https://notebooklm.google.com/" target="_blank" rel="noopener">NotebookLM</a>, והוסיפו אליה את חמשת המקורות.</li>
+<li>שאלו את NotebookLM את אותן חמש שאלות.</li>
+<li>השוו לתשובות שמצאתם ברשת. איפה קיבלתם תשובה אחרת?</li>
+<li>החליטו: על אילו מקורות אפשר לסמוך, ועל אילו לא?</li>
+</ol>
+<h3>חמשת המקורות</h3>
+<div class="src"><span class="n">1</span><p><a href="https://science.nasa.gov/venus/facts" target="_blank" rel="noopener">האתר על כוכב הלכת נוגה</a></p></div>
+<div class="src"><span class="n">2</span><p><a href="https://www.ice.co.il/global-news/news/article/1060339" target="_blank" rel="noopener">הכתבה על חיים מחוץ לכדור הארץ</a></p></div>
+<div class="src"><span class="n">3</span><p><a href="https://www.nhm.ac.uk/discover/octopuses-keep-surprising-us-here-are-eight-examples-how.html" target="_blank" rel="noopener">האתר על תמנונים</a></p></div>
+<div class="src"><span class="n">4</span><p><a href="https://zapatopi.net/treeoctopus/" target="_blank" rel="noopener">האתר על תמנון העצים</a></p></div>
+<div class="src"><span class="n">5</span><p><a href="https://www.toureiffel.paris/en/news/history-and-culture/why-does-eiffel-tower-change-size" target="_blank" rel="noopener">האתר על מגדל אייפל</a></p></div>
+</details>
+</main>
+</body>
+</html>

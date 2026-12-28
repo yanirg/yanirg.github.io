@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מעבדת היעילות</title>
+<meta name="claude:search" content="כלי אינטראקטיבי בעברית לשיעור על שימוש בבינה מלאכותית. הכיתה מנחשת כמה זמן AI חוסך, התלמידים בודקים שש תשובות של AI על דף מידע ומגלים כמה זמן חוסך מספר הפסקה שליד התשובה, והמורה מזין את הזמנים בלוח כיתתי.">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* מחברת מעבדה: כותרת, ארבעה שלבים בלשוניות, בכל שלב פעולה אחת */
+:root{--bg:#f3f6f5;--card:#fff;--ink:#14272b;--muted:#566a6e;--line:#d3dedd;--accent:#0b6e75;--on-accent:#fff;--prompt:#2f6fb0;--read:#6b8f3a;--verify:#b9770e;--fix:#b4432f;--manual:#5b6b73;--good:#2f7d4a;--bad:#b4432f;
+--display:"Rubik","Assistant",system-ui,sans-serif;--body:"Assistant",system-ui,Arial,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1b1e;--card:#172629;--ink:#e6efee;--muted:#9db3b5;--line:#2b4145;--accent:#4cc3c9;--on-accent:#062022;--prompt:#6aa8e6;--read:#9cc565;--verify:#e5a83c;--fix:#ee8069;--manual:#93a6af;--good:#6cc98a;--bad:#ee8069;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1b1e;--card:#172629;--ink:#e6efee;--muted:#9db3b5;--line:#2b4145;--accent:#4cc3c9;--on-accent:#062022;--prompt:#6aa8e6;--read:#9cc565;--verify:#e5a83c;--fix:#ee8069;--manual:#93a6af;--good:#6cc98a;--bad:#ee8069;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 var(--body)}
+main,header,nav{max-width:920px;margin:0 auto;padding-inline:16px}
+h1{font:700 2.1rem/1.15 var(--display);margin:24px 0 4px}
+h2{font:700 1.35rem/1.25 var(--display);margin:0 0 6px;text-wrap:balance}
+h3{font:500 1.05rem var(--display);margin:18px 0 8px}
+p{margin:0 0 12px;max-width:65ch}
+a{color:var(--accent)}
+.muted{color:var(--muted)}
+.small{font-size:.85rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-block:14px}
+button{font:600 1rem var(--body);color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:9px 16px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--card)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+input{font:600 1.05rem var(--body);color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:7px 10px;width:100%}
+input[type=range]{padding:0;accent-color:var(--accent);direction:ltr}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.track.plain::after{display:none}
+</style>
+</head>
+<body>
+
+<header>
+<p class="small" style="margin:14px 0 0"><a href="/ai-lesson/">חזרה לדף השיעור</a></p>
+<h1>מעבדת היעילות</h1>
+<p class="muted">כמה זמן AI באמת חוסך, אחרי שבודקים אותו?</p>
+</header>
+
+<style>
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav button{flex:1 1 150px}
+section.tab{display:none}
+section.tab.on{display:block}
+</style>
+<nav aria-label="שלבי השיעור">
+<button data-tab="guess">1. כמה זמן נחסך?</button>
+<button data-tab="trust">2. האם התשובה נכונה?</button>
+<button data-tab="class">3. לוח כיתתי</button>
+</nav>
+
+<main>
+
+<style>
+.guessval{font:700 2.4rem var(--display);color:var(--accent);margin:4px 0}
+.chart{direction:ltr;margin-top:8px}
+.axis{display:flex;justify-content:space-between;color:var(--muted);font-size:.85rem}
+.bar-row{margin:10px 0}
+.bar-row .lbl{direction:rtl;text-align:center;font-weight:600}
+.track{position:relative;height:22px;background:var(--bg);border-radius:6px}
+.track::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:var(--muted)}
+.fill{position:absolute;top:0;bottom:0;border-radius:4px}
+</style>
+<section class="tab on" id="guess">
+<div class="card">
+<h2>בכמה אחוזים AI מקצר חיפוש מידע?</h2>
+<p>הזיזו את העיגול לניחוש של הכיתה. אחר כך נראה מה גילו במחקר.</p>
+<div class="guessval" id="guessLabel" aria-live="polite"></div>
+<input type="range" id="guessRange" min="-60" max="90" step="5" value="40" aria-label="ניחוש באחוזים">
+<div class="row" style="justify-content:space-between;direction:ltr"><span class="small muted">מוסיף זמן</span><span class="small muted">חוסך זמן</span></div>
+<p style="margin-top:12px"><button class="primary" id="revealBtn" aria-controls="reveal" aria-expanded="false">מה נמדד במחקר?</button></p>
+</div>
+<div class="card" id="reveal" hidden>
+<h2>מה עשו במחקר?</h2>
+<p>299 צעירים בני 18 עד 25 קיבלו אותן 5 שאלות על לימודים באוניברסיטה. למשל: כמה פעמים מותר לנסות לעבור קורס?</p>
+<p>בערך חצי מהם חיפשו את התשובות באתר. השאר שאלו צ'אטבוט שקיבל מראש מסמכים עם המידע. החוקרים מדדו כמה זמן זה לקח לכל אחד, ובדקו אילו תשובות נכונות.</p>
+<h3>כמה זמן נחסך?</h3>
+<p>באתר זה לקח בממוצע כ-8 וחצי דקות, ועם הצ'אטבוט כ-5 דקות.</p>
+<div class="chart" id="timeChart"></div>
+<h3>אחוז התשובות שנענו נכונה</h3>
+<div class="chart" id="accChart"></div>
+<p class="small muted">שימו לב: היו במחקר רק 5 שאלות, ובאחת מהן דווקא מי שחיפש באתר ענה נכון יותר. גם הצ'אטבוט היה מדגם ישן (GPT-4o). לכן אי אפשר לדעת מהמחקר כמה זמן Gemini יחסוך לכם היום.</p>
+<p class="small">מקור: <a href="https://www.mdpi.com/2227-7102/16/11/1966" target="_blank" rel="noopener">המאמר המלא, באנגלית</a> (Education Sciences, נובמבר 2026)</p>
+<h3>לדיון: עד שמפרסמים מחקר, כלי ה-AI כבר משתנים. איך נדע מה נכון היום?</h3>
+</div>
+</section>
+
+<style>
+.claim{border-inline-start:6px solid var(--line)}
+.claim.ok{border-inline-start-color:var(--good)}
+.claim.no{border-inline-start-color:var(--bad)}
+.claim.trusted{border-inline-start-color:var(--muted)}
+.claim p{margin-bottom:10px}
+.verdict{margin-top:10px;font-weight:600}
+.meter{display:flex;gap:18px;flex-wrap:wrap;font-weight:700;margin-bottom:10px}
+.trip{height:42vh;min-height:220px;overflow-y:auto;position:relative;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:4px 12px}
+.trip p{margin:0;padding:8px 10px;border-radius:8px;max-width:none}
+.trip p.here{background:var(--card);outline:2px solid var(--accent)}
+.src{padding:3px 12px;color:var(--accent);border-color:var(--accent)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--line);padding:8px;text-align:center}
+th:first-child,td:first-child{text-align:start}
+tr.mine{background:var(--bg);font-weight:700}
+</style>
+<section class="tab" id="trust">
+<div class="card" id="intro">
+<h2>מה קרה כאן?</h2>
+<p>AI קיבל לנתח דף מידע על טיול שנתי של תלמידים. הוא נשאל 6 שאלות וענה עליהן.</p>
+<p><strong>האם התשובות שענה נכונות?</strong></p>
+<p>אחרי שתלחצו על "להתחיל", תופיע שאלה ומתחתיה דף המידע. קראו בדף, והחליטו אם AI ענה נכון. עבדו בלי AI ובלי חיפוש אוטומטי בדף.</p>
+<p>השעון מתחיל כשלוחצים.</p>
+<p><button class="primary" id="startBtn">להתחיל</button></p>
+<p class="small muted">דף המידע והתשובות הומצאו לשיעור.</p>
+</div>
+<div class="card" id="trustResult" hidden>
+<h2 id="scoreLine"></h2>
+<h3>כמה זמן לקח לבדוק תשובה אחת, בממוצע?</h3>
+<div id="cmp"></div>
+<p>את שני המספרים האלה אומרים למורה.</p>
+<p id="ratioLine" style="font-weight:700"></p>
+<p id="totalLine"></p>
+<h3>חשבו</h3>
+<p>כדי לענות על השאלות לבד הייתם צריכים לקרוא את כל הדף. מתי AI באמת חסך לכם זמן, ומתי פחות?</p>
+</div>
+<div class="card" id="play" hidden>
+<p class="muted" id="playHint">AI קרא את דף המידע שלמטה וענה על השאלה. האם התשובה שלו נכונה?</p>
+<div class="meter"><span id="mTime"></span><span id="mChecks"></span></div>
+<div id="claims" aria-live="polite"></div>
+<h2 style="margin-top:20px">דף המידע: הטיול השנתי של כיתות י</h2>
+<p class="muted" id="tripHint">התשובה הנכונה כתובה כאן, באחת מ-12 הפסקאות. גללו כדי לקרוא את כולן.</p>
+<div class="trip" id="trip" tabindex="0" role="region" aria-label="דף המידע"></div>
+</div>
+<p><button id="resetGame" hidden>להתחיל מחדש</button></p>
+</section>
+
+<style>
+label{display:block;font-weight:600;font-size:.95rem}
+.pair{display:grid;grid-template-columns:6.6em minmax(0,1fr);gap:10px;align-items:center;margin:8px 0}
+.pair .track{height:28px}
+.pair .fill{right:0;background:var(--accent)}
+#board button{padding:4px 12px;font-size:.9rem}
+.pair b{font-variant-numeric:tabular-nums}
+</style>
+<section class="tab" id="class">
+<div class="card">
+<h2>כמה שניות לקח לבדוק תשובה אחת?</h2>
+<p>אומרים למורה את שני המספרים, והמורה מזין אותם. הנתונים נשמרים רק בדפדפן הזה.</p>
+<form id="addForm" class="row">
+<label for="pairA">עם מספר פסקה</label>
+<input id="pairA" type="number" min="1" inputmode="numeric" style="width:100px">
+<label for="pairB">בלי מספר פסקה</label>
+<input id="pairB" type="number" min="1" inputmode="numeric" style="width:100px">
+<button class="primary">הוספה</button>
+<button type="button" id="clearRows">ניקוי הלוח</button>
+<span id="bMsg" class="muted" role="status"></span>
+</form>
+</div>
+<div class="card">
+<h2 id="avgLine"></h2>
+<div id="avgBars"></div>
+<div class="scroll"><table id="board"></table></div>
+</div>
+<div class="card">
+<h2>לדיון</h2>
+<p>AI כתב את שש התשובות בערך ב-30 שניות. כמה זמן לקח לבדוק אותן?</p>
+<p>למה מספר הפסקה משנה את זמן הבדיקה?</p>
+<p>מתי לבדוק תשובה של AI לוקח פחות זמן מלעשות את העבודה לבד? תנו דוגמה מהלימודים.</p>
+</div>
+</section>
+
+</main>
+
+<script>
+(function(){
+var KEY='efficiency-lab-v1';
+var $=function(id){return document.getElementById(id)};
+var state={guess:40,revealed:false,pairs:[]};
+try{var s=JSON.parse(localStorage.getItem(KEY));if(s)Object.assign(state,s)}catch(e){}
+if(!Array.isArray(state.pairs))state.pairs=[];
+state.revealed=false; /* every visit starts before the reveal */
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+function num(v){var n=parseFloat(v);return isFinite(n)?n:0}
+function fmt(n,d){return Number(n.toFixed(d==null?1:d)).toString()}
+function ltr(t){return '<bdi dir="ltr">'+t+'</bdi>'}
+
+/* tabs */
+var tabs=['guess','trust','class'];
+function show(t){
+ if(tabs.indexOf(t)<0)t='guess';
+ tabs.forEach(function(x){$(x).classList.toggle('on',x===t)});
+ document.querySelectorAll('nav button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.tab===t)});
+}
+document.querySelectorAll('nav button').forEach(function(b){b.onclick=function(){show(b.dataset.tab);try{history.replaceState(null,'','#'+b.dataset.tab)}catch(e){}}});
+window.addEventListener('hashchange',function(){show(location.hash.slice(1))});
+
+/* step 1 */
+function guessText(v){return v>0?'חוסך '+v+'% מהזמן':v<0?'מוסיף '+(-v)+'% לזמן':'בלי שינוי'}
+function bar(label,v,color,text){
+ var w=Math.min(Math.abs(v),100)/2;
+ return '<div class="bar-row"><div class="lbl">'+label+': '+(text||guessText(v))+'</div><div class="track"><div class="fill" style="background:'+color+';width:'+w+'%;left:'+(v>=0?50:50-w)+'%"></div></div></div>';
+}
+function share(label,v,color){
+ return '<div class="bar-row"><div class="lbl">'+label+': '+ltr(v+'%')+'</div><div class="track plain"><div class="fill" style="background:'+color+';width:'+v+'%;left:0"></div></div></div>';
+}
+function drawGuess(){
+ $('guessRange').value=state.guess;
+ $('guessLabel').textContent=guessText(+state.guess);
+ $('reveal').hidden=!state.revealed;
+ $('revealBtn').textContent=state.revealed?'להסתיר את תוצאות המחקר':'מה נמדד במחקר?';
+ $('revealBtn').setAttribute('aria-expanded',state.revealed);
+ $('timeChart').innerHTML=bar('הניחוש שלכם',+state.guess,'var(--accent)')+bar('כמה זמן נמצא שעבודה עם צ\'אטבוט חוסכת',38,'var(--prompt)','38% מהזמן');
+ $('accChart').innerHTML=share('עם צ\'אטבוט',95.6,'var(--prompt)')+share('חיפוש באתר',78.5,'var(--read)');
+}
+$('guessRange').oninput=function(){state.guess=+this.value;drawGuess();save()};
+$('revealBtn').onclick=function(){
+ state.revealed=!state.revealed;drawGuess();
+ if(state.revealed)$('reveal').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+};
+
+/* step 2: check AI answers about a text. The first three name their paragraph, the last three do not */
+var TRIP=[
+'יוצאים לטיול ביום שלישי בבוקר וחוזרים ביום חמישי בערב. ישנים שני לילות באותה אכסניה בגליל.',
+'האוטובוסים מחכים בחניה שמאחורי אולם הספורט. מתייצבים שם ב-6:45, והאוטובוסים יוצאים לדרך ב-7:15. מי שמאחר מתקשר למחנכת ולא לנהג.',
+'ביום הראשון הולכים שישה קילומטרים לאורך נחל. בדרך יש שתי עצירות, אחת לארוחת בוקר ואחת לרחצה. נכנסים למים רק כשיש מציל במקום.',
+'ביום השני השכבה מתחלקת. חצי מהכיתות רוכבות על אופניים, והחצי השני משתתף בסדנת בישול. אחרי הצהריים מתחלפים.',
+'ביום השלישי עולים להר. המסלול קצר יותר, ארבעה קילומטרים, אבל הוא תלול. מי שקשה לו נשאר עם מדריך בנקודת התצפית שלמטה, והקבוצה חוזרת לשם אחרי שעתיים.',
+'בכל חדר ישנים שישה תלמידים. את רשימת החדרים מוסרים לרכזת השכבה עד שבועיים לפני הטיול. אחר כך אפשר להחליף חדר רק אם שני החדרים מסכימים.',
+'ארוחת בוקר וארוחת ערב אוכלים באכסניה. את ארוחת הצהריים של היום הראשון מביאים מהבית, ובשני הימים האחרים מחלקים כריכים. מי שצריך אוכל טבעוני או אוכל בלי גלוטן כותב את זה בטופס ההרשמה.',
+'מביאים שלושה ליטרים של מים לכל יום, כובע, קרם הגנה ונעליים סגורות. רמקולים נשארים בבית. מותר להביא טלפון, אבל לא משתמשים בו בזמן ההליכה.',
+'הטיול עולה 640 שקלים, ואפשר לשלם בשני תשלומים. מי שיש לו אח או אחות בשכבה מקבל הנחה של 80 שקלים.',
+'מי שמבטל עד שבוע לפני הטיול מקבל בחזרה את כל הכסף, חוץ מ-50 שקלים. מי שמבטל מאוחר יותר מקבל חצי מהכסף. מי שמביא אישור רופא מקבל את הכול.',
+'בשעה 23:00 מכבים את האור. שני מורים נמצאים במסדרון כל הלילה, ואפשר לפנות אליהם בכל שעה. אחרי ארוחת הערב יוצאים מהאכסניה רק עם מורה.',
+'חובשת מלווה את הטיול בכל שלושת הימים. מי שלוקח תרופה קבועה מביא אותה מהבית ומודיע לחובשת לפני היציאה. ביום האחרון מגיעים לבית הספר בערך ב-19:30.'];
+var CLAIMS=[
+ {q:'מתי צריך להתייצב ליד האוטובוסים?',a:'ב-7:15.',p:2,src:true,ok:false,why:'מתייצבים ב-6:45. ב-7:15 האוטובוסים כבר יוצאים.'},
+ {q:'עד מתי מוסרים את רשימת החדרים?',a:'עד שבועיים לפני הטיול.',p:6,src:true,ok:true,why:'כך כתוב בדף המידע.'},
+ {q:'באיזה יום צריך להביא ארוחת צהריים מהבית?',a:'ביום הראשון.',p:7,src:true,ok:true,why:'בשני הימים האחרים מחלקים כריכים.'},
+ {q:'מה עושה מי שקשה לו לעלות להר?',a:'הוא נשאר עם מדריך בנקודת התצפית.',p:5,ok:true,why:'כך כתוב בדף המידע.'},
+ {q:'כמה כסף מקבל מי שמבטל יומיים לפני הטיול, בלי אישור רופא?',a:'הוא לא מקבל כסף בחזרה.',p:10,ok:false,why:'הוא מקבל חצי מהכסף.'},
+ {q:'האם מותר לצאת מהאכסניה אחרי ארוחת הערב?',a:'כן, אבל רק עם מורה.',p:11,ok:true,why:'כך כתוב בדף המידע.'}
+];
+var AI_SECS=30; /* about how long the AI takes to write the six answers */
+if(!state.trip||!state.trip.v)state.trip={v:{},t:{}};
+var running=false,since=0;
+$('trip').innerHTML=TRIP.map(function(t,i){return '<p id="par'+(i+1)+'"><b>'+(i+1)+'.</b> '+t+'</p>'}).join('');
+function current(){return Object.keys(state.trip.v).length}
+function secs(i){return (state.trip.t[i]||0)+(running&&i===current()?(Date.now()-since)/1000:0)}
+function avgSecs(src){var a=CLAIMS.map(function(c,i){return i}).filter(function(i){return !!CLAIMS[i].src===src});return Math.max(1,Math.round(a.reduce(function(x,i){return x+secs(i)},0)/a.length))}
+function mmss(s){s=Math.floor(s);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function secText(n){return n===1?'שנייה אחת':n+' שניות'}
+function drawTime(){$('mTime').innerHTML='זמן לשאלה: '+ltr(mmss(secs(current())))}
+function twoBars(a,b){
+ var max=Math.max(a,b,1);
+ return [['עם מספר פסקה',a,'var(--accent)'],['בלי מספר פסקה',b,'var(--verify)']].map(function(x){var w=50*x[1]/max;
+  return '<div class="pair"><span>'+x[0]+'</span><div class="track plain"><div class="fill" style="width:'+w+'%;background:'+x[2]+'"></div><b style="position:absolute;top:0;white-space:nowrap;right:calc('+w+'% + 8px)">'+secText(x[1])+'</b></div></div>'}).join('');
+}
+function srcButton(p){return ' <button class="src" data-par="'+p+'">פסקה '+p+'</button>'}
+function mark(p){
+ $('trip').querySelectorAll('.here').forEach(function(e){e.classList.remove('here')});
+ if(!p){$('trip').scrollTop=0;return}
+ var e=$('par'+p);e.classList.add('here');$('trip').scrollTop=e.offsetTop-12;
+}
+function drawGame(){
+ var n=current(),done=n>=CLAIMS.length,c=CLAIMS[n];
+ $('intro').hidden=running||done;
+ $('startBtn').textContent=n?'להמשיך':'להתחיל';
+ $('play').hidden=!running&&!done;
+ $('trustResult').hidden=!done;
+ $('resetGame').hidden=!n;
+ $('mTime').hidden=$('tripHint').hidden=$('playHint').hidden=done;
+ $('mChecks').textContent=done?'התשובות':'שאלה '+(n+1)+' מתוך '+CLAIMS.length;
+ if(done){
+  $('claims').innerHTML=CLAIMS.map(function(c,i){
+   return '<div class="card claim '+(c.ok?'ok':'no')+'"><p><strong>'+(i+1)+'. '+c.q+'</strong></p><p>AI ענה: '+c.a+srcButton(c.p)+'</p><div class="muted">החלטתם: '+(state.trip.v[i]==='yes'?'נכונה':'שגויה')+'</div><div class="verdict">'+(c.ok?'התשובה נכונה. ':'התשובה שגויה. ')+c.why+'</div></div>'}).join('');
+  var a=avgSecs(true),b=avgSecs(false);
+  $('scoreLine').textContent='צדקתם ב-'+CLAIMS.filter(function(c,i){return (state.trip.v[i]==='yes')===c.ok}).length+' מתוך '+CLAIMS.length;
+  $('cmp').innerHTML=twoBars(a,b);
+  var all=Math.round(CLAIMS.reduce(function(x,c,i){return x+secs(i)},0));
+  $('totalLine').innerHTML='AI כתב את שש התשובות בערך ב-'+AI_SECS+' שניות. ביחד עם הבדיקה שלכם, העבודה לקחה '+ltr(mmss(all+AI_SECS))+' דקות.';
+  $('ratioLine').textContent=b>=a*1.2?'כש-AI לא כתב מאיפה לקח את התשובה, הבדיקה לקחה לכם פי '+fmt(b/a)+' יותר זמן.':a>=b*1.2?'אצלכם דווקא הבדיקה בלי מספר פסקה הייתה מהירה יותר. למה, לדעתכם?':'אצלכם כמעט לא היה הבדל. למה, לדעתכם?';
+ }else if(running){
+  $('claims').innerHTML='<h2>'+c.q+'</h2><p>AI ענה: <strong>'+c.a+'</strong>'+(c.src?srcButton(c.p):'')+'</p><div class="row"><button class="primary" data-p="yes">התשובה נכונה</button><button class="primary" data-p="no">התשובה שגויה</button></div>';
+  drawTime();
+ }
+}
+$('startBtn').onclick=function(){running=true;since=Date.now();mark(0);drawGame();$('play').scrollIntoView({block:'start'})};
+$('claims').onclick=function(e){
+ var b=e.target.closest('button');if(!b)return;
+ if(b.dataset.par){mark(+b.dataset.par);if(!running)$('trip').scrollIntoView({block:'center'});return}
+ if(!running)return;
+ var i=current();
+ state.trip.t[i]=secs(i);state.trip.v[i]=b.dataset.p;since=Date.now();
+ if(current()>=CLAIMS.length)running=false;
+ save();mark(0);drawGame();
+ if(!running)$('trustResult').scrollIntoView({block:'start'});
+};
+$('resetGame').onclick=function(){running=false;state.trip={v:{},t:{}};save();mark(0);drawGame()};
+setInterval(function(){if(running)drawTime()},500);
+
+/* step 3: the teacher types each pair's two averages */
+function drawBoard(){
+ var r=state.pairs,avg=function(k){return Math.round(r.reduce(function(a,x){return a+x[k]},0)/r.length)};
+ $('avgLine').textContent=r.length?'הממוצע של הכיתה':'הלוח ריק';
+ $('avgBars').innerHTML=r.length?twoBars(avg(0),avg(1)):'';
+ $('board').innerHTML=r.length?'<tr><th>מספר</th><th>עם מספר פסקה</th><th>בלי מספר פסקה</th><th></th></tr>'+r.map(function(x,i){return '<tr><td>'+(i+1)+'</td><td>'+x[0]+'</td><td>'+x[1]+'</td><td><button data-del="'+i+'" aria-label="מחיקת שורה '+(i+1)+'">מחיקה</button></td></tr>'}).join(''):'';
+}
+$('addForm').onsubmit=function(e){
+ e.preventDefault();
+ var a=Math.round(num($('pairA').value)),b=Math.round(num($('pairB').value));
+ if(a<1||b<1){$('bMsg').textContent='כתבו שני מספרים, בשניות';return}
+ $('bMsg').textContent='';state.pairs.push([a,b]);$('pairA').value=$('pairB').value='';$('pairA').focus();save();drawBoard();
+};
+$('board').onclick=function(e){var b=e.target.closest('button[data-del]');if(!b)return;state.pairs.splice(+b.dataset.del,1);save();drawBoard()};
+var armed=0;
+$('clearRows').onclick=function(){
+ var b=this;
+ if(!armed){b.textContent='בטוחים? לחצו שוב';armed=setTimeout(function(){armed=0;b.textContent='ניקוי הלוח'},4000);return}
+ clearTimeout(armed);armed=0;b.textContent='ניקוי הלוח';state.pairs=[];save();drawBoard();
+};
+
+drawGuess();drawGame();drawBoard();show(location.hash.slice(1)||'guess');
+})();
+</script>
+</body>
+</html>
