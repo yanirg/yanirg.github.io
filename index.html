@@ -1,1 +1,187 @@
-<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0; url=/nitiot/"><title>משחק נטיעות</title><script>location.replace("/nitiot/");</script></head><body><a href="/nitiot/">למשחק נטיעות</a></body></html>
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>yang-data: לומדים להבין נתונים</title>
+<meta name="description" content="אתר לימודי על נתונים: שיעור אינטראקטיבי על ממוצע וחציון ושני משחקי תרגול.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f5f96'/%3E%3Ccircle cx='8' cy='22' r='4' fill='%23fff'/%3E%3Ccircle cx='15' cy='22' r='4' fill='%23fff'/%3E%3Ccircle cx='25' cy='9' r='4' fill='%23f2b632'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Suez+One&family=Assistant:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14243d;--soft:#465873;--line:#c9ddef;--wash:#eaf4fc;--blue:#1f5f96;--mean:#c2560a;--median:#0b7a55;--gold:#f2b632}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:18px/1.6 Assistant,system-ui,Arial,sans-serif}
+h1,h2,h3{font-family:"Suez One",Assistant,serif;font-weight:400;line-height:1.15;margin:0}
+a{color:var(--blue)}
+a:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+
+/* נייר משבצות: הרקע של הפתיח */
+header{background-color:var(--wash);border-bottom:2px solid var(--line);
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:28px 28px}
+.brand{display:block;padding-top:18px;font-weight:700;color:var(--blue)}
+.brand bdi{font-size:19px}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding-top:28px;padding-bottom:40px}
+h1{font-size:clamp(36px,6vw,58px)}
+.lead{font-size:21px;max-width:30em;margin:16px 0 24px}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:12px;font-weight:700;text-decoration:none;border:2px solid var(--blue)}
+.btn.main{background:var(--blue);color:#fff}
+.btn.alt{background:#fff;color:var(--blue)}
+
+figure{margin:0;background:#fff;border:2px solid var(--line);border-radius:18px;padding:18px}
+figcaption{font-size:16px;color:var(--soft);line-height:1.45}
+figcaption b{display:block;color:var(--ink);font-size:18px}
+.plot{direction:ltr;margin-top:6px}
+.plot svg{display:block;width:100%;height:auto}
+.plot input{width:100%;height:32px;margin:0;accent-color:var(--gold);cursor:pointer}
+.readout{display:flex;gap:24px;flex-wrap:wrap;font-weight:700;margin-top:6px}
+.readout span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:8px;background:currentColor}
+.readout .m{color:var(--mean)}
+.readout .d{color:var(--median)}
+.readout output{font-variant-numeric:tabular-nums}
+
+main.wrap{padding-top:40px;padding-bottom:24px}
+h2{font-size:30px;color:var(--blue);margin-bottom:4px}
+section{margin-bottom:40px}
+.item{display:grid;grid-template-columns:96px 1fr auto;gap:22px;align-items:center;padding:22px 4px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.item svg{width:96px;height:96px;border-radius:16px;background:var(--wash)}
+.item h3{font-size:24px}
+.item p{margin:4px 0 0;max-width:34em}
+.item .for{color:var(--soft);font-size:16px}
+.go{display:inline-flex;align-items:center;justify-content:center;min-height:46px;min-width:120px;padding:0 20px;border-radius:12px;background:var(--gold);color:#2b1a00;font-weight:700}
+.item:hover h3{text-decoration:underline;text-underline-offset:5px}
+.item:hover .go{background:#ffc94d}
+footer{border-top:1px solid var(--line);padding:18px 0 28px;color:var(--soft);font-size:15px}
+
+@media(max-width:760px){
+  .hero{grid-template-columns:1fr;gap:28px}
+  .item{grid-template-columns:72px 1fr;gap:16px}
+  .item svg{width:72px;height:72px}
+  .go{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <span class="brand"><bdi dir="ltr">yang-data.com</bdi></span>
+    <div class="hero">
+      <div>
+        <h1>לומדים להבין נתונים</h1>
+        <p class="lead">אתר לימודי עם שיעור אינטראקטיבי ומשחקי תרגול: ממוצע וחציון, סוגי נתונים, גרפים, אקסל ופונקציות.</p>
+        <div class="actions">
+          <a class="btn main" href="#learn">לשיעור</a>
+          <a class="btn alt" href="#play">למשחקים</a>
+        </div>
+      </div>
+      <figure>
+        <figcaption><b>נסו: הזיזו את הנקודה הצהובה</b>הממוצע נמשך אחריה, והחציון כמעט לא זז.</figcaption>
+        <div class="plot">
+          <svg id="dots" viewBox="0 0 420 130" role="img" aria-label="ציר מספרים עם שמונה ערכים, הממוצע והחציון"></svg>
+          <input id="far" type="range" min="1" max="40" value="36" aria-label="ערך הנקודה הצהובה">
+        </div>
+        <div class="readout">
+          <span class="m">ממוצע: <output id="mean">11.4</output></span>
+          <span class="d">חציון: <output id="median">8.5</output></span>
+        </div>
+      </figure>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="learn" aria-labelledby="learnTitle">
+    <h2 id="learnTitle">שיעור</h2>
+    <a class="item" href="/DataInfo/">
+      <svg viewBox="0 0 96 96" aria-hidden="true">
+        <path d="M10 70H86" stroke="#14243d" stroke-width="3" stroke-linecap="round"/>
+        <g fill="#1f5f96"><circle cx="18" cy="60" r="6"/><circle cx="31" cy="60" r="6"/><circle cx="31" cy="47" r="6"/><circle cx="44" cy="60" r="6"/></g>
+        <circle cx="78" cy="60" r="7" fill="#f2b632"/>
+        <path d="M44 74v12" stroke="#c2560a" stroke-width="4" stroke-linecap="round"/>
+        <path d="M31 74v12" stroke="#0b7a55" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <h3>ממוצע, חציון ונקודות קיצון</h3>
+        <p>שבעה שלבים: תחזית, חישוב ידני, מעבדת סליידרים, חקירה עם כלי AI, שאלות יציאה ופעילות קבוצתית.</p>
+        <p class="for">כיתה י', מגמת מידע ונתונים. כ-85 דקות.</p>
+      </div>
+      <span class="go">לשיעור</span>
+    </a>
+  </section>
+
+  <section id="play" aria-labelledby="playTitle">
+    <h2 id="playTitle">משחקים לתרגול</h2>
+    <a class="item" href="/nitiot/">
+      <svg viewBox="0 0 96 96" aria-hidden="true">
+        <path d="M48 74V42" stroke="#2e7d32" stroke-width="5" stroke-linecap="round"/>
+        <path d="M48 52C30 54 22 42 22 30C38 28 48 38 48 52Z" fill="#3da23d"/>
+        <path d="M48 44C48 28 60 18 76 20C76 36 64 46 48 44Z" fill="#6bb04a"/>
+        <ellipse cx="48" cy="76" rx="28" ry="8" fill="#8b5a2b"/>
+      </svg>
+      <div>
+        <h3>משחק נטיעות</h3>
+        <p>עשר שאלות על נתונים, גרפים, אקסל ופונקציות. תשובה נכונה מגדלת צמח, ובסוף רואים מה קרה לחורשה.</p>
+      </div>
+      <span class="go">לשחק</span>
+    </a>
+    <a class="item" href="/sevivon/">
+      <svg viewBox="0 0 96 96" aria-hidden="true">
+        <rect x="42" y="10" width="12" height="18" rx="4" fill="#1f5f96"/>
+        <path d="M24 28H72V62L48 86L24 62Z" fill="#f2b632" stroke="#f2b632" stroke-width="4" stroke-linejoin="round"/>
+        <text x="48" y="58" text-anchor="middle" font-family="Suez One,serif" font-size="32" fill="#14243d">נ</text>
+      </svg>
+      <div>
+        <h3>סביבון</h3>
+        <p>משחק כיתתי: מסובבים, האות קובעת את הנושא, ועונים יחד.</p>
+        <p class="for">נ: נתון, ג: גרף, ה: היסטוגרמה, פ: פונקציות.</p>
+      </div>
+      <span class="go">לשחק</span>
+    </a>
+  </section>
+</main>
+
+<footer><div class="wrap">אתר לימודי <bdi dir="ltr">yang-data.com</bdi></div></footer>
+
+<script>
+(function(){
+  var base=[4,6,7,8,9,10,11],NS='http://www.w3.org/2000/svg';
+  var svg=document.getElementById('dots'),far=document.getElementById('far');
+  function X(v){return 14+v*9.8}
+  function el(tag,attrs){
+    var e=document.createElementNS(NS,tag);
+    for(var k in attrs)e.setAttribute(k,attrs[k]);
+    svg.appendChild(e);return e;
+  }
+  function draw(){
+    var f=+far.value,data=base.concat(f).sort(function(a,b){return a-b});
+    var mean=data.reduce(function(s,v){return s+v},0)/data.length;
+    var med=(data[3]+data[4])/2;
+    svg.textContent='';
+    el('line',{x1:8,x2:412,y1:80,y2:80,stroke:'#14243d','stroke-width':2});
+    [0,10,20,30,40].forEach(function(v){
+      el('line',{x1:X(v),x2:X(v),y1:80,y2:86,stroke:'#14243d','stroke-width':2});
+      el('text',{x:X(v),y:127,'text-anchor':'middle','font-size':13,fill:'#465873'}).textContent=v;
+    });
+    base.forEach(function(v){el('circle',{cx:X(v),cy:72,r:4.6,fill:'#1f5f96'})});
+    var same=base.indexOf(f)>-1;
+    el('circle',{cx:X(f),cy:same?59:70,r:8,fill:'#f2b632',stroke:'#14243d','stroke-width':1.5});
+    el('path',{d:'M'+X(mean)+' 14V76',stroke:'#c2560a','stroke-width':3});
+    el('circle',{cx:X(mean),cy:14,r:6,fill:'#c2560a'});
+    el('path',{d:'M'+X(med)+' 84V108',stroke:'#0b7a55','stroke-width':3});
+    el('circle',{cx:X(med),cy:108,r:6,fill:'#0b7a55'});
+    document.getElementById('mean').textContent=Math.round(mean*10)/10;
+    document.getElementById('median').textContent=Math.round(med*10)/10;
+  }
+  far.addEventListener('input',draw);
+  draw();
+})();
+</script>
+</body>
+</html>
