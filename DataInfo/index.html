@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ממוצע, חציון ונקודות קיצון - שיעור אינטראקטיבי</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Suez+One&family=Assistant:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef7fd;--ink:#1b2d3f;--soft:#4f6578;--card:#ffffff;--line:#c4dff2;--gold:#f2b632;--gold-dark:#1f5f96;--gold2:#3d86c4;--blue:#22418f;--paper:#f7fbff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Assistant,system-ui,sans-serif}
+h1,h2,h3{font-family:"Suez One",serif;font-weight:400;line-height:1.15;margin:0}
+button,input,select,textarea{font:inherit;font-size:16px;border-radius:10px;min-height:44px}
+button{cursor:pointer;border:0;padding:0 18px;font-weight:700}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #ffd977;outline-offset:3px}
+.primary{background:var(--gold);color:#2b1a00}
+.primary:hover{background:#ffc94d}
+.ghost{background:transparent;color:var(--ink);border:2px solid var(--soft)}
+button:disabled{opacity:.5;cursor:default}
+.hero{text-align:center;padding:clamp(22px,3vw,38px) 16px 24px;color:var(--ink);
+  background:radial-gradient(ellipse 60% 60% at 50% 30%,rgba(120,190,240,.30),transparent 70%),linear-gradient(#dcefff,#eef7fd)}
+.hero h1{font-size:clamp(28px,5vw,44px);color:var(--gold-dark)}
+.hero p{color:var(--soft);margin:8px 0 0}
+.nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
+.nav button{background:#ffffff;color:var(--ink);border:1px solid var(--line);min-height:40px;padding:0 14px;font-weight:400}
+.nav button[aria-current=step]{background:var(--gold);color:#2b1a00;font-weight:700;border-color:var(--gold)}
+.nav button.done{box-shadow:inset 0 -3px 0 #2e8b4a}
+.clock{margin-top:14px;color:var(--soft);font-size:15px}
+.clock b{color:var(--gold-dark);font:24px "Suez One",serif;font-variant-numeric:tabular-nums}
+.wrap{max-width:980px;margin:0 auto;padding:clamp(18px,3vw,32px) 16px 60px}
+.step{display:none}
+.step.on{display:block}
+.head{display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;justify-content:space-between;border-bottom:2px solid var(--line);padding-bottom:10px;margin-bottom:18px}
+.head h2{font-size:clamp(24px,3.4vw,32px);color:var(--gold-dark)}
+.tag{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 14px;color:var(--soft);font-size:15px}
+.timer{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:18px}
+.timer b{font:26px "Suez One",serif;color:var(--gold-dark);font-variant-numeric:tabular-nums;min-width:4.5em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:0 2px 8px rgba(120,80,20,.06)}
+.card h3{font-size:21px;color:var(--gold-dark);margin-bottom:8px}
+.paper{background:var(--paper);color:#2a1a0c;border-radius:18px;padding:clamp(16px,2.4vw,26px);box-shadow:0 12px 40px rgba(0,0,0,.4)}
+.paper h3{color:var(--blue);font-size:22px;margin-bottom:8px}
+.paper p,.paper li{color:#2a1a0c}
+.muted{color:var(--soft);font-size:15px}
+.say{font-size:clamp(20px,2.2vw,26px);font-weight:700;margin:6px 0 12px}
+.ansgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px;margin-top:10px}
+.opt{background:#fff;color:#2a1a0c;border:2px solid #e3c79a;text-align:start;padding:12px 16px;min-height:56px;font-weight:600}
+.opt:hover:not(:disabled){border-color:#c98a12;background:#fff3dc}
+.opt.ok{background:#dff3e4;border-color:#2e8b4a;color:#14532d}
+.opt.bad{background:#fbe3e1;border-color:#c0392b;color:#7f1d1d}
+.fb{margin-top:12px;font-size:19px;font-weight:700;min-height:1.6em}
+.fb.ok{color:#1f7a3d}.fb.bad{color:#b02a1c}
+.nums{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.nums span{background:#fff;color:#2a1a0c;border-radius:10px;padding:6px 12px;font:20px "Suez One",serif}
+.nums span.x{background:#ffd7cc;color:#7f1d1d}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:10px}
+.calc label{display:grid;gap:4px;font-weight:700;color:#2a1a0c}
+.calc input{padding:8px 10px;border:1px solid #d8c09a;background:#fff;color:#2a1a0c;min-height:44px;width:100%}
+.slider-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.slider-row label{min-width:190px}
+.slider-row input[type=range]{flex:1;min-width:180px;accent-color:#f2b632;height:8px}
+.val{background:var(--gold);color:#2b1a00;border-radius:10px;padding:4px 10px;font:20px "Suez One",serif;min-width:58px;text-align:center}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:10px 0}
+.stat{border-radius:14px;padding:14px;color:#fff}
+.stat .l{font-size:14px;opacity:.95}
+.stat .n{font:36px "Suez One",serif;font-variant-numeric:tabular-nums}
+.m1{background:linear-gradient(135deg,#f97316,#ef4444)}
+.m2{background:linear-gradient(135deg,#10b981,#0ea5e9)}
+.m3{background:linear-gradient(135deg,#8b5cf6,#ec4899)}
+svg.line{width:100%;height:auto}
+.msgbox{margin-top:10px;padding:12px 14px;border-radius:12px;background:#e6f6ea;color:#14532d}
+.msgbox.warn{background:#fff1dc;color:#7a4a08}
+.prompt{background:#fff;color:#2a1a0c;border-radius:12px;padding:12px 14px;margin:10px 0;direction:ltr;text-align:left;font-family:Consolas,"Courier New",monospace;font-size:15px;white-space:pre-wrap}
+textarea{width:100%;min-height:90px;padding:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);resize:vertical}
+.check{display:flex;gap:8px;align-items:flex-start;margin:6px 0}
+.check input{width:20px;height:20px;min-height:0;margin-top:5px;accent-color:#2e8b4a}
+.radio{display:flex;gap:10px;align-items:center;margin:6px 0;cursor:pointer}
+.radio input{width:20px;height:20px;min-height:0;accent-color:#f2b632}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;margin-top:22px}
+.table{width:100%;border-collapse:collapse;margin:8px 0;color:#2a1a0c;background:#fff;border-radius:10px;overflow:hidden}
+.table th,.table td{border-bottom:1px solid #ecdcc3;padding:8px 10px;text-align:start}
+.table th{background:#f6e6cc}
+.copy{background:#fff3dc;color:#2a1a0c;border:1px solid #d8c09a;font-size:14px;padding:0 12px;min-height:36px;margin-top:6px}
+.pill{display:inline-block;background:var(--gold);color:#2b1a00;border-radius:999px;padding:2px 12px;font-weight:700;font-size:14px}
+ol.steps,ul.plain{padding-inline-start:22px;margin:6px 0}
+ol.steps li,ul.plain li{margin:4px 0}
+@media(max-width:600px){.slider-row label{min-width:100%}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <h1>ממוצע, חציון ונקודות קיצון</h1>
+  <p>שיעור אינטראקטיבי, כיתה י', מגמת מידע ונתונים (85 דקות)</p>
+  <nav class="nav" id="nav" aria-label="שלבי השיעור"></nav>
+  <div class="clock">זמן כולל שחלף: <b id="total">00:00</b></div>
+</header>
+
+<main class="wrap">
+
+  <!-- שלב 1 -->
+  <section class="step" data-i="0" aria-labelledby="h0">
+    <div class="head"><h2 id="h0">1. הקנייה: ממוצע, חציון ונקודות קיצון</h2><span class="tag">10 דקות</span></div>
+    <div class="timer"><span>טיימר השלב:</span><b data-t="0">10:00</b><button class="primary" data-start="0">התחל</button></div>
+    <div class="card">
+      <h3>ממוצע</h3>
+      <p>הממוצע הוא סכום כל הערכים חלקי מספרם. לדוגמה, לערכים 4, 6, 8: הסכום 18, חלקי 3, והממוצע 6.</p>
+      <p class="muted">הממוצע הוא נקודת האיזון של הנתונים. כל ערך משפיע עליו.</p>
+    </div>
+    <div class="card">
+      <h3>חציון</h3>
+      <p>החציון הוא הערך שנמצא באמצע, אחרי שממיינים את הנתונים מהקטן לגדול. אם מספר הערכים זוגי, לוקחים את הממוצע של שני הערכים האמצעיים.</p>
+      <p>לדוגמה, לערכים 4, 6, 8: החציון 6. לערכים 4, 6, 8, 10: שני האמצעיים הם 6 ו-8, והחציון 7.</p>
+      <p class="muted">החציון מייצג את הערך של "האמצע". הוא מושפע ממיקום הערכים, לא מהגודל הקיצוני שלהם.</p>
+    </div>
+    <div class="card">
+      <h3>נקודת קיצון</h3>
+      <p>נקודת קיצון היא ערך שרחוק מאוד משאר הנתונים, גבוה או נמוך. נסו בעצמכם:</p>
+      <div class="paper">
+        <p class="say">הנתונים: <span id="demoNums">4, 6, 8, 10</span></p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="primary" id="dHi">הוסיפו נקודת קיצון גבוהה (50)</button>
+          <button class="primary" id="dLo">הוסיפו נקודת קיצון נמוכה (0)</button>
+          <button class="ghost" id="dReset">איפוס</button>
+        </div>
+        <p class="say" id="demoOut" style="margin-top:12px"></p>
+      </div>
+    </div>
+    <div class="card">
+      <h3>מה למדנו מהדמו?</h3>
+      <ul class="plain">
+        <li>נקודה גבוהה מושכת את הממוצע כלפי מעלה, והחציון כמעט לא זז.</li>
+        <li>נקודה נמוכה מושכת את הממוצע כלפי מטה, והחציון כמעט לא זז.</li>
+        <li>לכן, כשיש נקודות קיצון, החציון מייצג טוב יותר את הערך הטיפוסי.</li>
+      </ul>
+    </div>
+    <p class="muted">תפקיד המורה: להדגים את הנוסחאות על הלוח, ולתת לתלמידים לחשב דוגמה נוספת בעצמם לפני המעבר לשלב הבא.</p>
+  </section>
+  <section class="step on" data-i="1" aria-labelledby="h1">
+    <div class="head"><h2 id="h1">2. פתיחה ותחזית</h2><span class="tag">8 דקות</span></div>
+    <div class="timer"><span>טיימר השלב:</span><b data-t="1">08:00</b><button class="primary" data-start="1">התחל</button></div>
+    <div class="paper">
+      <h3>מה יזוז?</h3>
+      <p class="say">בכיתה יש 7 תלמידים עם ציונים: 4, 6, 7, 8, 9, 10, 11.<br>מה יקרה לממוצע ולחציון אם נוסיף תלמיד אחד עם ציון 80?</p>
+      <div class="ansgrid" id="pred">
+        <button class="opt" data-v="mean">הממוצע בלבד</button>
+        <button class="opt" data-v="median">החציון בלבד</button>
+        <button class="opt" data-v="both">שניהם</button>
+        <button class="opt" data-v="none">כלום</button>
+      </div>
+      <div class="fb" id="predFb"></div>
+      <p class="muted">שמרו את התחזית. בשלב 3 נבדוק אותה במעבדה.</p>
+    </div>
+  </section>
+  <section class="step" data-i="2" aria-labelledby="h2">
+    <div class="head"><h2 id="h2">3. חישוב ידני</h2><span class="tag">10 דקות</span></div>
+    <div class="timer"><span>טיימר השלב:</span><b data-t="2">10:00</b><button class="primary" data-start="2">התחל</button></div>
+    <div class="card">
+      <h3>שלב א': 7 הציונים</h3>
+      <div class="nums"><span>4</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span></div>
+      <p class="muted">חשבו לבד את הממוצע (סכום חלקי מספר הערכים) ואת החציון (הערך האמצעי אחרי מיון).</p>
+    </div>
+    <div class="card">
+      <h3>שלב ב': מוסיפים ציון 80</h3>
+      <div class="nums"><span>4</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span class="x">80</span></div>
+      <p class="muted">עכשיו יש 8 ערכים. חשבו שוב את הממוצע ואת החציון.</p>
+    </div>
+    <div class="card">
+      <h3>בדקו את עצמכם</h3>
+      <div class="calc">
+        <label>ממוצע (שלב א')<input id="c1" inputmode="decimal" placeholder="הזינו את התשובה"></label>
+        <label>חציון (שלב א')<input id="c2" inputmode="decimal" placeholder="הזינו את התשובה"></label>
+        <label>ממוצע (שלב ב')<input id="c3" inputmode="decimal" placeholder="הזינו את התשובה"></label>
+        <label>חציון (שלב ב')<input id="c4" inputmode="decimal" placeholder="הזינו את התשובה"></label>
+      </div>
+      <div class="row"><button class="primary" id="checkCalc">בדיקה</button></div>
+      <div class="fb" id="calcFb"></div>
+    </div>
+  </section>
+  <section class="step" data-i="3" aria-labelledby="h3">
+    <div class="head"><h2 id="h3">4. מעבדת הסליידרים</h2><span class="tag">15 דקות</span></div>
+    <div class="timer"><span>טיימר השלב:</span><b data-t="3">15:00</b><button class="primary" data-start="3">התחל</button></div>
+    <div class="card">
+      <div class="slider-row">
+        <label for="hi">נקודת קיצון גבוהה</label>
+        <input type="range" id="hi" min="11" max="120" value="11">
+        <span class="val" id="hiV">11</span>
+      </div>
+      <div class="slider-row">
+        <label for="lo">נקודת קיצון נמוכה (0 = בלי)</label>
+        <input type="range" id="lo" min="0" max="3" value="0">
+        <span class="val" id="loV">0</span>
+      </div>
+      <div class="stats">
+        <div class="stat m1"><div class="l">ממוצע</div><div class="n" id="mN">0</div></div>
+        <div class="stat m2"><div class="l">חציון</div><div class="n" id="dN">0</div></div>
+        <div class="stat m3"><div class="l">מספר ערכים</div><div class="n" id="cN">0</div></div>
+      </div>
+      <svg class="line" id="line" viewBox="0 0 700 150" role="img" aria-label="ציר מספרים עם הערכים, הממוצע והחציון"></svg>
+      <div class="msgbox" id="labMsg"></div>
+    </div>
+    <div class="card">
+      <h3>בדקו את התחזית מהשלב הראשון</h3>
+      <p>מה השתנה? האם התחזית שלכם הייתה נכונה? כתבו משפט אחד והשוו לשותף.</p>
+      <textarea placeholder="כתבו משפט אחד"></textarea>
+    </div>
+  </section>
+  <section class="step" data-i="4" aria-labelledby="h4">
+    <div class="head"><h2 id="h4">5. חקירה עם כלי AI מאושר</h2><span class="tag">20 דקות</span></div>
+    <div class="timer"><span>טיימר השלב:</span><b data-t="4">20:00</b><button class="primary" data-start="4">התחל</button></div>
+    <div class="paper">
+      <h3>הנתונים לחקירה</h3>
+      <table class="table">
+        <tr><th>תלמיד</th><th>ציון</th></tr>
+        <tr><td>א</td><td>4</td></tr><tr><td>ב</td><td>6</td></tr><tr><td>ג</td><td>7</td></tr>
+        <tr><td>ד</td><td>8</td></tr><tr><td>ה</td><td>9</td></tr><tr><td>ו</td><td>10</td></tr>
+        <tr><td>ז</td><td>11</td></tr><tr><td>ח</td><td>80</td></tr>
+      </table>
+      <p class="muted">הנתונים דמיוניים. אין בהם מידע על אנשים אמיתיים.</p>
+    </div>
+    <div class="card">
+      <h3>שלוש שאלות לכלי ה-AI (העתיקו כמו שהן)</h3>
+      <p class="muted">שאלה 1: חישוב</p>
+      <div class="prompt" id="p1">מה הממוצע והחציון של הנתונים: 4, 6, 7, 8, 9, 10, 11, 80? הראה את החישוב צעד אחר צעד.</div>
+      <button class="copy" data-copy="p1">העתק</button>
+      <p class="muted">שאלה 2: הסבר</p>
+      <div class="prompt" id="p2">איזה מדד מתאר טוב יותר את הציון הטיפוסי בכיתה הזו, ממוצע או חציון? הסבר במשפטים קצרים לתלמיד כיתה י'.</div>
+      <button class="copy" data-copy="p2">העתק</button>
+      <p class="muted">שאלה 3: בדיקה</p>
+      <div class="prompt" id="p3">אם נוציא את הציון 80, מה ישתנה בממוצע ובחציון? חשב את שני המדדים שוב.</div>
+      <button class="copy" data-copy="p3">העתק</button>
+    </div>
+    <div class="card">
+      <h3>בדיקה ביקורתית</h3>
+      <label class="check"><input type="checkbox"> השוויתי את התשובה של ה-AI לחישוב שלי מהשלב השני</label>
+      <label class="check"><input type="checkbox"> מצאתי טעות אחת לפחות, או אישרתי שהתשובה נכונה</label>
+      <p>כתבו את התשובה המרכזית שקיבלתם מה-AI, והאם היא נכונה:</p>
+      <textarea placeholder="העתיקו כאן את התשובה והסבירו אם היא נכונה ולמה"></textarea>
+    </div>
+  </section>
+  <section class="step" data-i="5" aria-labelledby="h5">
+    <div class="head"><h2 id="h5">6. בדיקת הבנה: שאלות יציאה וסיכום</h2><span class="tag">10 דקות</span></div>
+    <div class="timer"><span>טיימר השלב:</span><b data-t="5">10:00</b><button class="primary" data-start="5">התחל</button></div>
+    <div class="paper" id="quiz"></div>
+    <div class="card">
+      <h3>סיכום</h3>
+      <ul class="plain">
+        <li>ממוצע מושפע מכל ערך, ולכן נקודת קיצון מושכת אותו.</li>
+        <li>חציון מושפע ממיקום הערכים ולא מגודלם, ולכן הוא יציב יותר.</li>
+        <li>בוחרים את המדד לפי המטרה, ותמיד בודקים את הפלט של כלי AI.</li>
+      </ul>
+      <p class="muted">הציון מהשאלון: <b id="score">0</b> מתוך 3</p>
+    </div>
+  </section>
+  <section class="step" data-i="6" aria-labelledby="h6">
+    <div class="head"><h2 id="h6">7. פעילות קבוצתית: כותבים מודעת דרושים הוגנת</h2><span class="tag">12 דקות</span></div>
+    <div class="timer"><span>טיימר השלב:</span><b data-t="6">12:00</b><button class="primary" data-start="6">התחל</button></div>
+    <div class="paper">
+      <h3>בית הקפה "הזית הכחול"</h3>
+      <p>בבית הקפה 8 עובדים. שבעה מהם מקבלים שכר חודשי של 6,000 עד 8,000 ש"ח, והמנהל מקבל 60,000 ש"ח.</p>
+      <p>מודעת הדרושים הישנה כתבה: "השכר הממוצע בבית הקפה גבוה מאוד!". זה נכון, אבל הוא מטעה.</p>
+      <p><b>משימה לקבוצה (3 תלמידים). העבודה כולה נעשית ב-Canva:</b></p>
+      <ol class="steps">
+        <li>חשבו את הממוצע ואת החציון של שכרי כל העובדים, כולל המנהל.</li>
+        <li>בחרו את המדד שמתאר את השכר הטיפוסי בבית הקפה, ונמקו בקצרה.</li>
+        <li>הכינו ב-Canva מודעת דרושים חדשה שמייצגת נכון את השכר. המודעה חייבת לכלול את המדד שבחרתם, ומשפט אחד שמסביר מה המספר מייצג.</li>
+        <li>בדקו את המודעה לפי הרשימה למטה, והדביקו את הקישור למודעה.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>בחירת מדד</h3>
+      <label class="radio"><input type="radio" name="grp" value="mean"> ממוצע</label>
+      <label class="radio"><input type="radio" name="grp" value="median"> חציון</label>
+      <label class="radio"><input type="radio" name="grp" value="both"> שניהם, עם הסבר</label>
+      <textarea placeholder="הנימוק של הקבוצה, במשפט או שניים"></textarea>
+    </div>
+    <div class="card">
+      <h3>בדיקת המודעה ב-Canva</h3>
+      <textarea placeholder="הדביקו כאן את הקישור למודעה ב-Canva"></textarea>
+      <label class="check"><input type="checkbox"> המספר במודעה חושב נכון, ואפשר לבדוק אותו בחישוב ידני</label>
+      <label class="check"><input type="checkbox"> המודעה מסבירה מה המספר מייצג, ואינה מציגה רק את הערך הגבוה</label>
+      <label class="check"><input type="checkbox"> המודעה מתאימה לקורא שמחפש עבודה, ולא רק למעסיק</label>
+    </div>
+    <p class="muted">תשובה צפויה למורה: החציון מייצג טוב יותר את השכר הטיפוסי, והוא נמצא בטווח של כ-6,000 עד 8,000 ש"ח. הממוצע גבוה משמעותית, בגלל המנהל. אם מציגים ממוצע, חובה להסביר את השפעת נקודת הקיצון.</p>
+  </section>
+
+  <div class="row">
+    <button class="ghost" id="prev">הקודם</button>
+    <button class="primary" id="next">הבא</button>
+  </div>
+</main>
+
+<script>
+const titles = ["הקנייה","פתיחה ותחזית","חישוב ידני","מעבדת הסליידרים","חקירה עם AI","בדיקת הבנה","פעילות קבוצתית"];
+const mins = [10,8,10,15,20,10,12];
+let cur = 0;
+const timers = {};
+const nav = document.getElementById('nav');
+const steps = [...document.querySelectorAll('.step')];
+
+titles.forEach((t,i)=>{
+  const b = document.createElement('button');
+  b.textContent = (i+1)+'. '+t;
+  b.addEventListener('click',()=>go(i));
+  nav.appendChild(b);
+});
+
+function go(i){
+  cur = i;
+  steps.forEach((s,k)=>s.classList.toggle('on',k===i));
+  [...nav.children].forEach((b,k)=>{
+    b.setAttribute('aria-current', k===i ? 'step' : 'false');
+    if (k < i) b.classList.add('done');
+  });
+  document.getElementById('prev').disabled = i===0;
+  document.getElementById('next').textContent = i===titles.length-1 ? 'סיום' : 'הבא';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.getElementById('prev').onclick = ()=>{ if(cur>0) go(cur-1); };
+document.getElementById('next').onclick = ()=>{ if(cur<titles.length-1) go(cur+1); };
+go(0);
+
+/* טיימרים לכל שלב */
+function fmt(s){ const m=Math.floor(s/60), r=s%60; return String(m).padStart(2,'0')+':'+String(r).padStart(2,'0'); }
+document.querySelectorAll('[data-start]').forEach(btn=>{
+  const i = Number(btn.dataset.start);
+  timers[i] = {left: mins[i]*60, run:null};
+  btn.addEventListener('click',()=>{
+    const t = timers[i];
+    if (t.run){ clearInterval(t.run); t.run=null; btn.textContent='המשך'; return; }
+    btn.textContent='עצור';
+    t.run = setInterval(()=>{
+      t.left = Math.max(0,t.left-1);
+      document.querySelector('[data-t="'+i+'"]').textContent = fmt(t.left);
+      if(t.left===0){ clearInterval(t.run); t.run=null; btn.textContent='נגמר הזמן'; }
+    },1000);
+  });
+});
+let total=0;
+setInterval(()=>{ total++; document.getElementById('total').textContent=fmt(total); },1000);
+
+/* שלב 1: תחזית */
+const predBtns = document.querySelectorAll('#pred .opt');
+let pred = null;
+predBtns.forEach(b=>b.addEventListener('click',()=>{
+  pred = b.dataset.v;
+  predBtns.forEach(x=>x.classList.remove('ok','bad'));
+  b.classList.add('ok');
+  document.getElementById('predFb').textContent = 'נרשם. בדקו את זה במעבדה בשלב 3.';
+  document.getElementById('predFb').className='fb';
+}));
+
+/* שלב 2: חישוב ידני */
+const near = (a,b)=> a!=='' && Math.abs(Number(a)-b) < 0.11;
+document.getElementById('checkCalc').onclick = ()=>{
+  const vals = {c1:7.857, c2:8, c3:16.875, c4:8.5};
+  const ok = Object.keys(vals).filter(k=>near(document.getElementById(k).value, vals[k])).length;
+  const fb = document.getElementById('calcFb');
+  if (ok===4){ fb.className='fb ok'; fb.textContent='מעולה! כל ארבע התשובות נכונות.'; }
+  else { fb.className='fb bad'; fb.textContent='נכונות: '+ok+' מתוך 4. ממוצע שלב א\' הוא 55 חלקי 7, ובשלב ב\' 135 חלקי 8. עברו שוב על החישוב.'; }
+};
+
+/* שלב 3: מעבדה */
+const base=[4,6,7,8,9,10,11];
+const hi=document.getElementById('hi'), lo=document.getElementById('lo');
+const svg=document.getElementById('line');
+const NS='http://www.w3.org/2000/svg';
+const X=v=>30+(v/120)*640;
+function lab(){
+  const h=+hi.value, l=+lo.value;
+  const data=base.concat([h]); if(l>0) data.push(l);
+  data.sort((a,b)=>a-b);
+  const n=data.length;
+  const mean=data.reduce((s,v)=>s+v,0)/n;
+  const med=n%2? data[(n-1)/2] : (data[n/2-1]+data[n/2])/2;
+  document.getElementById('hiV').textContent=h;
+  document.getElementById('loV').textContent=l;
+  document.getElementById('mN').textContent=(Math.round(mean*10)/10);
+  document.getElementById('dN').textContent=(Math.round(med*10)/10);
+  document.getElementById('cN').textContent=n;
+  svg.innerHTML='';
+  const ax=document.createElementNS(NS,'line');
+  ax.setAttribute('x1',30);ax.setAttribute('x2',670);ax.setAttribute('y1',100);ax.setAttribute('y2',100);
+  ax.setAttribute('stroke','#5a4128');ax.setAttribute('stroke-width',3);svg.appendChild(ax);
+  data.forEach(v=>{
+    const c=document.createElementNS(NS,'circle');
+    c.setAttribute('cx',X(v));c.setAttribute('cy',100);c.setAttribute('r',9);
+    c.setAttribute('fill',(v===h&&h>11)||(v===l&&l>0&&l<4)?'#ef4444':'#8b5cf6');
+    c.setAttribute('stroke','#fff');c.setAttribute('stroke-width',2);svg.appendChild(c);
+  });
+  [[mean,'ממוצע','#f97316',40],[med,'חציון','#10b981',68]].forEach(([v,lb,col,y])=>{
+    const ln=document.createElementNS(NS,'line');
+    ln.setAttribute('x1',X(v));ln.setAttribute('x2',X(v));ln.setAttribute('y1',y);ln.setAttribute('y2',90);
+    ln.setAttribute('stroke',col);ln.setAttribute('stroke-width',3);svg.appendChild(ln);
+    const t=document.createElementNS(NS,'text');
+    t.setAttribute('x',X(v));t.setAttribute('y',y-6);t.setAttribute('text-anchor','middle');
+    t.setAttribute('font-size',15);t.setAttribute('font-weight','bold');t.setAttribute('fill',col);
+    t.textContent=lb;svg.appendChild(t);
+  });
+  const m=document.getElementById('labMsg');
+  if(h<=11&&l===0){ m.className='msgbox'; m.textContent='בלי נקודת קיצון הממוצע והחציון קרובים מאוד.'; }
+  else { m.className='msgbox warn'; m.textContent='הממוצע זז '+(mean>med?'כלפי מעלה':'כלפי מטה')+' בעוד שהחציון כמעט לא זז. ככל שהקיצון רחוק יותר, הפער גדל.'; }
+}
+hi.addEventListener('input',lab); lo.addEventListener('input',lab); lab();
+
+/* שלב 4: העתקה */
+function copyText(txt, btn){
+  const ta=document.createElement('textarea');
+  ta.value=txt; ta.setAttribute('readonly','');
+  ta.style.position='fixed'; ta.style.top='0'; ta.style.left='-9999px';
+  document.body.appendChild(ta);
+  ta.select(); ta.setSelectionRange(0, txt.length);
+  let ok=false;
+  try{ ok=document.execCommand('copy'); }catch(e){ ok=false; }
+  document.body.removeChild(ta);
+  if(ok){
+    btn.textContent='הועתק';
+    setTimeout(()=>btn.textContent='העתק',1500);
+  } else {
+    btn.textContent='סמנו את הטקסט למעלה והעתיקו';
+    const box=btn.previousElementSibling;
+    if(box && box.classList.contains('prompt')){
+      const r=document.createRange(); r.selectNodeContents(box);
+      const sel=window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+    }
+  }
+}
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>{
+  const txt=document.getElementById(b.dataset.copy).textContent.trim();
+  copyText(txt,b);
+}));
+
+/* שלב 6: שאלון */
+const Q=[
+  {q:'במערך של 5 מספרים, הוספת מספר גבוה מאוד. מה יקרה לחציון?',
+   o:['יזוז מאוד כלפי מעלה','כמעט לא יזוז','יירד לאפס'], a:1,
+   e:'החציון תלוי במיקום הערך האמצעי, לא בגודל הקיצון.'},
+  {q:'מה יקרה לממוצע אם נוסיף מספר קיצוני אחד לסדרה של 100 מספרים דומים?',
+   o:['ישתנה מעט','ישתנה הרבה','לא ישתנה כלל'], a:0,
+   e:'בסדרה ארוכה, ערך אחד משפיע פחות על הסכום הכולל.'},
+  {q:'מדוע לא כדאי לתאר את ציוני המבחן בכיתה, שבה יש תלמיד עם 0, בעזרת הממוצע בלבד?',
+   o:['כי הממוצע תמיד שגוי','כי הציון 0 מושך את הממוצע כלפי מטה','כי הממוצע לא מחושב עם מספרים'], a:1,
+   e:'ציון קיצוני אחד מוריד את הממוצע, ולכן החציון מייצג טוב יותר את רוב התלמידים.'}
+];
+const quiz=document.getElementById('quiz');
+let score=0;
+quiz.innerHTML='<h3>שלוש שאלות יציאה</h3>';
+Q.forEach((it,qi)=>{
+  const d=document.createElement('div');
+  d.innerHTML='<p class="say">'+(qi+1)+'. '+it.q+'</p><div class="ansgrid"></div><div class="fb"></div>';
+  const grid=d.querySelector('.ansgrid'), fb=d.querySelector('.fb');
+  let answered=false;
+  it.o.forEach((txt,oi)=>{
+    const b=document.createElement('button');
+    b.className='opt'; b.textContent=txt;
+    b.addEventListener('click',()=>{
+      if(answered) return; answered=true;
+      if(oi===it.a){ b.classList.add('ok'); fb.className='fb ok'; fb.textContent='נכון! '+it.e; score++; }
+      else { b.classList.add('bad'); grid.children[it.a].classList.add('ok'); fb.className='fb bad'; fb.textContent='לא בדיוק. '+it.e; }
+      document.getElementById('score').textContent=score;
+    });
+    grid.appendChild(b);
+  });
+  quiz.appendChild(d);
+});
+
+/* הדגמה בשלב הקנייה */
+let dHiOn=false, dLoOn=false;
+function showDemo(){
+  const data=[4,6,8,10].concat(dHiOn?[50]:[], dLoOn?[0]:[]).sort((a,b)=>a-b);
+  const n=data.length;
+  const m=data.reduce((a,b)=>a+b,0)/n;
+  const md=n%2? data[(n-1)/2] : (data[n/2-1]+data[n/2])/2;
+  document.getElementById('demoNums').textContent=data.join(', ');
+  document.getElementById('demoOut').textContent='ממוצע: '+(Math.round(m*10)/10)+' | חציון: '+md;
+}
+document.getElementById('dHi').addEventListener('click',()=>{ dHiOn=!dHiOn; showDemo(); });
+document.getElementById('dLo').addEventListener('click',()=>{ dLoOn=!dLoOn; showDemo(); });
+document.getElementById('dReset').addEventListener('click',()=>{ dHiOn=false; dLoOn=false; showDemo(); });
+showDemo();
+</script>
+</body>
+</html>
