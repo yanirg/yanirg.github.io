@@ -134,7 +134,6 @@ ol.steps li,ul.plain li{margin:4px 0}
         <li>לכן, כשיש נקודות קיצון, החציון מייצג טוב יותר את הערך הטיפוסי.</li>
       </ul>
     </div>
-    <p class="muted">תפקיד המורה: להדגים את הנוסחאות על הלוח, ולתת לתלמידים לחשב דוגמה נוספת בעצמם לפני המעבר לשלב הבא.</p>
   </section>
   <section class="step on" data-i="1" aria-labelledby="h1">
     <div class="head"><h2 id="h1">2. פתיחה ותחזית</h2><span class="tag">6 דקות</span></div>
@@ -149,7 +148,7 @@ ol.steps li,ul.plain li{margin:4px 0}
         <button class="opt" data-v="none">כלום</button>
       </div>
       <div class="fb" id="predFb"></div>
-      <p class="muted">שמרו את התחזית. בשלב 3 נבדוק אותה במעבדה.</p>
+      <p class="muted">שמרו את התחזית. בשלב 4 נבדוק אותה במעבדה.</p>
     </div>
   </section>
   <section class="step" data-i="2" aria-labelledby="h2">
@@ -200,7 +199,7 @@ ol.steps li,ul.plain li{margin:4px 0}
       <div class="msgbox" id="labMsg"></div>
     </div>
     <div class="card">
-      <h3>בדקו את התחזית מהשלב הראשון</h3>
+      <h3>בדקו את התחזית מהשלב השני</h3>
       <p>מה השתנה? האם התחזית שלכם הייתה נכונה? כתבו משפט אחד והשוו לשותף.</p>
       <textarea placeholder="כתבו משפט אחד"></textarea>
     </div>
@@ -232,7 +231,7 @@ ol.steps li,ul.plain li{margin:4px 0}
     </div>
     <div class="card">
       <h3>בדיקה ביקורתית</h3>
-      <label class="check"><input type="checkbox"> השוויתי את התשובה של ה-AI לחישוב שלי מהשלב השני</label>
+      <label class="check"><input type="checkbox"> השוויתי את התשובה של ה-AI לחישוב שלי מהשלב השלישי</label>
       <label class="check"><input type="checkbox"> מצאתי טעות אחת לפחות, או אישרתי שהתשובה נכונה</label>
       <p>כתבו את התשובה המרכזית שקיבלתם מה-AI, והאם היא נכונה:</p>
       <textarea placeholder="העתיקו כאן את התשובה והסבירו אם היא נכונה ולמה"></textarea>
@@ -293,7 +292,6 @@ ol.steps li,ul.plain li{margin:4px 0}
       <label class="check"><input type="checkbox"> הקומיקס לא כולל מידע אישי</label>
       <textarea placeholder="הדביקו כאן את הקישור לנוטבוק ולקומיקס"></textarea>
     </div>
-    <p class="muted">תשובות צפויות למורה: כל המחירים: ממוצע כ-3,129, חציון 2,875. בלי 9,800: ממוצע כ-2,736, חציון 2,850. בלי 690: ממוצע כ-3,272, חציון 2,900. בלי שניהם: ממוצע כ-2,864, חציון 2,875.</p>
   </section>
   <section class="step" data-i="7" aria-labelledby="h7">
     <div class="head"><h2 id="h7">8. סבב שיח: מה למדנו?</h2><span class="tag">10 דקות</span></div>
@@ -305,14 +303,6 @@ ol.steps li,ul.plain li{margin:4px 0}
         <li>מה למדתי על ממוצע, חציון ונקודות קיצון?</li>
         <li>מה למדתי מהשיח עם ה-AI? איפה הוא טעה, ואיפה תיקנתי אותו?</li>
       </ol>
-    </div>
-    <div class="card">
-      <h3>הנחיות למורה</h3>
-      <ul class="plain">
-        <li>כל תלמיד מדבר לפחות פעם אחת. לא מפסיקים את הדובר.</li>
-        <li>רושמים הערות תוך כדי הסבב, לפי הקריטריונים למטה.</li>
-        <li>בסוף הסבב, מסכמים בשתי-שלוש משפטים את הנקודות המרכזיות.</li>
-      </ul>
     </div>
     <div class="card">
       <h3>קריטריונים לשיח</h3>
@@ -385,7 +375,7 @@ predBtns.forEach(b=>b.addEventListener('click',()=>{
   pred = b.dataset.v;
   predBtns.forEach(x=>x.classList.remove('ok','bad'));
   b.classList.add('ok');
-  document.getElementById('predFb').textContent = 'נרשם. בדקו את זה במעבדה בשלב 3.';
+  document.getElementById('predFb').textContent = 'נרשם. בדקו את זה במעבדה בשלב 4.';
   document.getElementById('predFb').className='fb';
 }));
 

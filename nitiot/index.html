@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>משחק נטיעות</title>
+<title>פעילות נטיעות</title>
 <style>
 body{font-family:Arial,sans-serif;margin:0;padding:16px;color:#1f2d1f;background:linear-gradient(#d9f0ff 0%,#eef9e6 60%,#cfe8b5 100%);min-height:100vh;text-align:center}
 h1{margin:6px 0}
@@ -68,7 +68,7 @@ svg.wilt .trunk{fill:#6b5a40}
 </style>
 </head>
 <body>
-<h1>משחק נטיעות</h1>
+<h1>פעילות נטיעות</h1>
 <div id="top"><span>שאלה <b id="n">1</b> מתוך 10</span><span>צמחים שגדלו: <b id="sc">0</b></span></div>
 <div id="garden"></div>
 <div id="stage">
@@ -194,7 +194,7 @@ function finish(){
 document.getElementById('stage').style.display='none';
 document.getElementById('top').style.display='none';
 var f=document.getElementById('fin');f.style.display='block';
-f.innerHTML=groveScene()+'<p>סיימתם! הגינה שלכם: '+sc+' צמחים גדלו מתוך 10</p><button id="again" class="o" style="text-align:center">משחק חדש</button>';
+f.innerHTML=groveScene()+'<p>סיימתם! הגינה שלכם: '+sc+' צמחים גדלו מתוך 10</p><button id="again" class="o" style="text-align:center">התחלה מחדש</button>';
 document.getElementById('again').onclick=function(){cur=0;sc=0;res=[];f.style.display='none';document.getElementById('stage').style.display='flex';document.getElementById('top').style.display='flex';show()};
 drawGarden();
 }
