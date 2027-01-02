@@ -20,7 +20,7 @@
       "*{box-sizing:border-box;font-family:Assistant,system-ui,Arial,sans-serif}" +
       "button{cursor:pointer;border:0;color:#fff;background:" + COLOR + "}" +
       ".open{position:fixed;bottom:20px;" + SIDE + ":20px;z-index:2147483646;" +
-      "min-height:48px;padding:0 24px;border:2px solid #fff;border-radius:12px;font-size:18px;font-weight:700;box-shadow:0 3px 12px rgba(20,36,61,.3)}" +
+      "width:48px;height:48px;padding:0;display:flex;align-items:center;justify-content:center;border:2px solid #fff;border-radius:50%;box-shadow:0 3px 12px rgba(20,36,61,.3)}" +
       "button:focus-visible{outline:3px solid #f2b632;outline-offset:3px}" +
       "b{font:700 21px 'Suez One',Assistant,Arial,sans-serif;font-synthesis:none}" +
       ".panel{position:fixed;top:0;bottom:0;" + SIDE + ":0;z-index:2147483647;width:420px;max-width:100%;" +
@@ -32,14 +32,15 @@
       "iframe{flex:1;width:100%;border:0}" +
       "@media(max-width:600px){.panel{width:100%}}" +
       "</style>" +
-      '<button class="open" aria-expanded="false"></button>' +
+      '<button class="open" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5 3h14a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-7l-5 4v-4H5a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3zm2.5 6a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm4.5 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm4.5 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/></svg></button>' +
       '<div class="panel" role="dialog" dir="rtl"><div class="bar"><b></b>' +
       '<button class="close" aria-label="סגירה">×</button></div></div>';
 
     var openBtn = root.querySelector(".open");
     var panel = root.querySelector(".panel");
     var closeBtn = root.querySelector(".close");
-    openBtn.textContent = TITLE;
+    openBtn.title = TITLE; // מופיע בריחוף עם העכבר
+    openBtn.setAttribute("aria-label", TITLE);
     root.querySelector("b").textContent = TITLE;
     panel.setAttribute("aria-label", TITLE);
 
